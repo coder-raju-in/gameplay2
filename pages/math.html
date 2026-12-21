@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Play Quick Math Game on Gameplay2. Improve your calculation skills with fun challenges.">
+
+    <title>Quick Math | Gameplay2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* QUICK MATH PAGE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #07111d;
+            color: #eaf4ff;
+        }
+
+        .math-page {
+            width: min(100% - 28px, 1050px);
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .math-hero {
+            margin: 30px 0;
+            padding: 38px 25px;
+            border: 1px solid #16415a;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #102a42, #07111d);
+            text-align: center;
+        }
+
+        .math-hero .section-tag {
+            color: #00cfff;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .math-hero h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            margin: 14px 0;
+        }
+
+        .math-hero p {
+            color: #b5c8d9;
+            line-height: 1.7;
+        }
+
+        .math-panel {
+            background: #101f30;
+            border: 1px solid #203b52;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px #0003;
+        }
+
+        .math-panel h2 {
+            margin-top: 0;
+            margin-bottom: 22px;
+            font-size: 21px;
+        }
+
+        .math-settings {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .math-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .math-form-group label,
+        .math-answer-area label {
+            font-weight: 600;
+            color: #c9d9e8;
+        }
+
+        .math-form-group select,
+        #mathAnswer {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            color: #f2f8ff;
+            background: #071522;
+            border: 1px solid #31516b;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .math-form-group select:focus,
+        #mathAnswer:focus {
+            outline: 2px solid #00cfff;
+            border-color: #00cfff;
+        }
+
+        .math-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .math-actions button,
+        .math-answer-area button {
+            min-height: 43px;
+            padding: 10px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .math-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .math-stat {
+            padding: 17px 10px;
+            text-align: center;
+            border-radius: 12px;
+            background: #071522;
+            border: 1px solid #24445d;
+        }
+
+        .math-stat span {
+            display: block;
+            color: #9eb4c8;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .math-stat strong {
+            display: block;
+            color: #00cfff;
+            font-size: 25px;
+        }
+
+        .math-play-area {
+            text-align: center;
+        }
+
+        .math-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #9ebbd0;
+            font-size: 14px;
+        }
+
+        .math-question-box {
+            margin: 25px 0;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #102e47, #0b1a2a);
+            border: 1px solid #24516b;
+            border-radius: 15px;
+        }
+
+        .question-label {
+            color: #00cfff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        #mathQuestion {
+            font-size: clamp(35px, 8vw, 55px);
+            margin: 18px 0;
+            color: #ffffff;
+        }
+
+        #mathInstruction {
+            color: #a9bfd1;
+        }
+
+        .math-answer-area {
+            max-width: 420px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .math-answer-area button {
+            width: 100%;
+        }
+
+        .math-play-area > .math-actions {
+            justify-content: center;
+        }
+
+        .game-message {
+            min-height: 24px;
+            color: #00cfff;
+            margin-top: 20px;
+        }
+
+        .math-result {
+            margin-top: 24px;
+            padding: 25px;
+            border-radius: 14px;
+            background: #0a2634;
+            border: 1px solid #087e9b;
+        }
+
+        .math-result strong {
+            display: block;
+            color: #00cfff;
+            font-size: 40px;
+            margin: 12px;
+        }
+
+        .math-result[hidden] {
+            display: none !important;
+        }
+
+        .game-instructions {
+            padding-left: 22px;
+            color: #c0d0df;
+            line-height: 2;
+        }
+
+        .math-back {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .math-page a {
+            color: #00cfff;
+        }
+
+        @media (max-width: 700px) {
+            .math-settings {
+                grid-template-columns: 1fr;
+            }
+
+            .math-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .math-stat:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .math-panel {
+                padding: 18px;
+            }
+
+            .math-hero {
+                padding: 30px 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .math-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">G</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./progress.html">My Progress</a>
+            <a href="./about.html">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-small" id="themeToggle" type="button">
+                Theme
+            </button>
+
+            <button class="btn btn-small" id="soundToggle" type="button">
+                Sound
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<main class="math-page">
+
+    <section class="math-hero">
+        <span class="section-tag">BRAIN TRAINING GAME</span>
+
+        <h1>Quick <span class="green">Math</span></h1>
+
+        <p>
+            Challenge your calculation skills.
+            Solve problems, earn points and improve your best score.
+        </p>
+
+        <a href="./all-games.html" class="btn btn-secondary math-back">
+            ← Back to All Games
+        </a>
+    </section>
+
+    <section class="math-panel">
+
+        <h2>⚙️ Game Settings</h2>
+
+        <div class="math-settings">
+
+            <div class="math-form-group">
+                <label for="mathMode">Math Operation</label>
+
+                <select id="mathMode">
+                    <option value="addition">Addition (+)</option>
+                    <option value="subtraction">Subtraction (−)</option>
+                    <option value="multiplication">Multiplication (×)</option>
+                    <option value="division">Division (÷)</option>
+                    <option value="mixed">Mixed Operations</option>
+                </select>
+            </div>
+
+            <div class="math-form-group">
+                <label for="mathDifficulty">Difficulty</label>
+
+                <select id="mathDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="math-form-group">
+                <label for="mathDuration">Game Duration</label>
+
+                <select id="mathDuration">
+                    <option value="30">30 Seconds</option>
+                    <option value="60" selected>60 Seconds</option>
+                    <option value="120">120 Seconds</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="math-actions">
+            <button class="btn btn-primary" id="startMath" type="button">
+                ▶ Start Game
+            </button>
+
+            <button class="btn btn-secondary" id="resetMath" type="button">
+                ↻ Reset
+            </button>
+        </div>
+
+    </section>
+
+    <section class="math-panel">
+
+        <h2>📊 Your Performance</h2>
+
+        <div class="math-stats">
+
+            <div class="math-stat">
+                <span>Score</span>
+                <strong id="mathScore">0</strong>
+            </div>
+
+            <div class="math-stat">
+                <span>Correct</span>
+                <strong id="mathCorrect">0</strong>
+            </div>
+
+            <div class="math-stat">
+                <span>Wrong</span>
+                <strong id="mathWrong">0</strong>
+            </div>
+
+            <div class="math-stat">
+                <span>Time Left</span>
+                <strong id="mathTime">60</strong>
+            </div>
+
+            <div class="math-stat">
+                <span>Best Score</span>
+                <strong id="mathBest">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="math-panel math-play-area">
+
+        <div class="math-status">
+            <span id="mathStatus">Ready to Play</span>
+            <span id="mathQuestionNumber">Question: 0</span>
+        </div>
+
+        <div class="math-question-box">
+
+            <p class="question-label">SOLVE THIS QUESTION</p>
+
+            <h2 id="mathQuestion">?</h2>
+
+            <p id="mathInstruction">
+                Select your settings and press Start Game.
+            </p>
+
+        </div>
+
+        <div class="math-answer-area">
+
+            <label for="mathAnswer">Your Answer</label>
+
+            <input
+                type="number"
+                id="mathAnswer"
+                placeholder="Enter your answer"
+                inputmode="numeric"
+                autocomplete="off"
+                disabled
+            >
+
+            <button
+                class="btn btn-primary"
+                id="submitMath"
+                type="button"
+                disabled
+            >
+                Submit Answer
+            </button>
+
+        </div>
+
+        <div class="math-actions">
+            <button
+                class="btn btn-secondary"
+                id="pauseMath"
+                type="button"
+                disabled
+            >
+                Pause
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                id="nextMath"
+                type="button"
+                disabled
+            >
+                Skip Question
+            </button>
+        </div>
+
+        <p id="mathMessage" class="game-message" aria-live="polite">
+            Good luck!
+        </p>
+
+        <div id="mathResult" class="math-result" hidden>
+
+            <h2>Game Completed!</h2>
+
+            <p>Your final score:</p>
+
+            <strong id="mathFinalScore">0</strong>
+
+            <p id="mathResultMessage"></p>
+
+            <button class="btn btn-primary" id="playAgainMath" type="button">
+                Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="math-panel">
+
+        <h2>📖 How to Play</h2>
+
+        <ul class="game-instructions">
+            <li>Select your preferred math operation.</li>
+            <li>Choose Easy, Medium or Hard difficulty.</li>
+            <li>Select the game duration.</li>
+            <li>Press Start Game to begin.</li>
+            <li>Enter your answer and press Submit Answer.</li>
+            <li>Correct answers increase your score.</li>
+            <li>Use Pause to take a break.</li>
+            <li>Try to beat your Best Score!</li>
+        </ul>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span>
+            Gameplay2. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="./all-games.html">All Games</a> |
+            <a href="./about.html">About</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/math.js"></script>
+
+</body>
+</html>
