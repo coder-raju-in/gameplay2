@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Learn computer basics with interactive practice, questions and useful computer knowledge.">
+
+    <title>Computer Practice | Gameplay2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .computer-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 18px 70px;
+        }
+
+        .computer-hero {
+            text-align: center;
+            padding: 45px 20px;
+            border: 1px solid rgba(0,207,255,.2);
+            border-radius: 20px;
+            background: linear-gradient(135deg,#10283d,#07111d);
+            margin-bottom: 30px;
+        }
+
+        .computer-hero h1 {
+            color: #00cfff;
+            font-size: clamp(28px,5vw,42px);
+            margin-bottom: 12px;
+        }
+
+        .computer-hero p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .computer-stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .computer-stat {
+            background: #101e2d;
+            border: 1px solid #263b50;
+            padding: 18px 10px;
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .computer-stat strong {
+            display: block;
+            font-size: 25px;
+            color: #00cfff;
+        }
+
+        .computer-stat span {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .computer-panel {
+            background: #101e2d;
+            border: 1px solid #263b50;
+            padding: 22px;
+            border-radius: 17px;
+            margin-bottom: 22px;
+        }
+
+        .computer-panel h2 {
+            color: #00cfff;
+            margin-bottom: 18px;
+        }
+
+        .computer-controls {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .computer-controls label {
+            display: block;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .computer-controls select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #38536d;
+            border-radius: 9px;
+            background: #07111d;
+            color: white;
+        }
+
+        .computer-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .computer-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 19px;
+            background: #00cfff;
+            color: #04121c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .computer-btn.secondary {
+            background: #263b50;
+            color: white;
+        }
+
+        .computer-question {
+            font-size: 20px;
+            color: #f8fafc;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .computer-options {
+            display: grid;
+            gap: 11px;
+        }
+
+        .computer-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #07111d;
+            border: 1px solid #34495e;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            cursor: pointer;
+        }
+
+        .computer-option.selected {
+            border-color: #00cfff;
+            background: #10283d;
+        }
+
+        .computer-option input {
+            accent-color: #00cfff;
+        }
+
+        .computer-message {
+            margin-top: 18px;
+            color: #00cfff;
+            min-height: 24px;
+        }
+
+        .computer-message.success {
+            color: #4ade80;
+        }
+
+        .computer-message.error {
+            color: #fb7185;
+        }
+
+        .computer-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #10283d;
+            border: 1px solid #00cfff;
+            text-align: center;
+        }
+
+        .computer-result h2 {
+            color: #00cfff;
+        }
+
+        .computer-result strong {
+            font-size: 35px;
+            color: #4ade80;
+        }
+
+        .computer-topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 13px;
+        }
+
+        .computer-topic {
+            padding: 17px 12px;
+            text-align: center;
+            background: #07111d;
+            border: 1px solid #263b50;
+            border-radius: 12px;
+        }
+
+        .computer-topic span {
+            font-size: 27px;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .computer-topic strong {
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .computer-hidden {
+            display: none !important;
+        }
+
+        @media(max-width:600px) {
+            .computer-stats {
+                grid-template-columns: repeat(3,1fr);
+                gap: 7px;
+            }
+
+            .computer-stat {
+                padding: 13px 5px;
+            }
+
+            .computer-stat strong {
+                font-size: 20px;
+            }
+
+            .computer-stat span {
+                font-size: 11px;
+            }
+
+            .computer-controls,
+            .computer-topic-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .computer-panel {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">G2</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="all-games.html">All Games</a>
+            <a href="computer.html" class="active">Computer</a>
+            <a href="progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-btn" aria-label="Change theme">◐</button>
+            <button id="soundToggle" class="icon-btn" aria-label="Sound">🔊</button>
+        </div>
+
+    </div>
+</header>
+
+<main class="computer-page">
+
+    <section class="computer-hero">
+        <h1>💻 Computer Practice</h1>
+
+        <p>
+            Improve your computer knowledge through interactive questions.
+            Learn hardware, software, Windows, Internet and office applications.
+        </p>
+    </section>
+
+    <section class="computer-stats">
+
+        <div class="computer-stat">
+            <strong id="computerScore">0</strong>
+            <span>Score</span>
+        </div>
+
+        <div class="computer-stat">
+            <strong id="computerCorrect">0</strong>
+            <span>Correct</span>
+        </div>
+
+        <div class="computer-stat">
+            <strong id="computerTime">60</strong>
+            <span>Seconds</span>
+        </div>
+
+    </section>
+
+    <section class="computer-panel">
+
+        <h2>⚙️ Practice Settings</h2>
+
+        <div class="computer-controls">
+
+            <label>
+                Category
+                <select id="computerCategory">
+                    <option value="all">All Categories</option>
+                    <option value="hardware">Computer Hardware</option>
+                    <option value="software">Software</option>
+                    <option value="windows">Windows</option>
+                    <option value="internet">Internet</option>
+                    <option value="office">MS Office</option>
+                </select>
+            </label>
+
+            <label>
+                Difficulty
+                <select id="computerDifficulty">
+                    <option value="all">All Levels</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </label>
+
+            <label>
+                Game Duration
+                <select id="computerDuration">
+                    <option value="30">30 Seconds</option>
+                    <option value="60" selected>60 Seconds</option>
+                    <option value="120">120 Seconds</option>
+                </select>
+            </label>
+
+            <label>
+                Questions Per Round
+                <select id="computerLimit">
+                    <option value="10">10 Questions</option>
+                    <option value="20">20 Questions</option>
+                    <option value="50">50 Questions</option>
+                    <option value="all">All Available Questions</option>
+                </select>
+            </label>
+
+        </div>
+
+        <div class="computer-buttons">
+            <button class="computer-btn" id="computerStart">Start Practice</button>
+            <button class="computer-btn secondary" id="computerPause" disabled>Pause</button>
+            <button class="computer-btn secondary" id="computerReset">Reset</button>
+        </div>
+
+    </section>
+
+    <section class="computer-panel">
+
+        <h2>🧠 Question Challenge</h2>
+
+        <div>
+            <small id="computerQuestionNumber">Question: 0 / 0</small>
+        </div>
+
+        <h3 class="computer-question" id="computerQuestion">
+            Select your settings and press Start Practice.
+        </h3>
+
+        <div class="computer-options" id="computerOptions"></div>
+
+        <div class="computer-buttons">
+            <button class="computer-btn" id="computerSubmit" disabled>
+                Submit Answer
+            </button>
+
+            <button class="computer-btn secondary" id="computerSkip" disabled>
+                Skip
+            </button>
+        </div>
+
+        <p class="computer-message" id="computerMessage">
+            Ready to learn?
+        </p>
+
+        <div class="computer-result computer-hidden" id="computerResult">
+            <h2>Practice Completed!</h2>
+
+            <p>Your final score</p>
+            <strong id="computerFinalScore">0</strong>
+
+            <p id="computerResultMessage"></p>
+
+            <button class="computer-btn" id="computerAgain">
+                Play Again
+            </button>
+        </div>
+
+    </section>
+
+    <section class="computer-panel">
+
+        <h2>📚 Learning Topics</h2>
+
+        <div class="computer-topic-grid">
+
+            <div class="computer-topic">
+                <span>🖥️</span>
+                <strong>Hardware</strong>
+            </div>
+
+            <div class="computer-topic">
+                <span>⚙️</span>
+                <strong>Software</strong>
+            </div>
+
+            <div class="computer-topic">
+                <span>🪟</span>
+                <strong>Windows</strong>
+            </div>
+
+            <div class="computer-topic">
+                <span>🌐</span>
+                <strong>Internet</strong>
+            </div>
+
+            <div class="computer-topic">
+                <span>📄</span>
+                <strong>MS Office</strong>
+            </div>
+
+            <div class="computer-topic">
+                <span>🔐</span>
+                <strong>Computer Safety</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© <span id="currentYear"></span> Gameplay2. Learn and play!</p>
+        <a href="../index.html">Back to Home</a>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/computer-data.js"></script>
+<script src="../js/computer.js"></script>
+
+</body>
+</html>
