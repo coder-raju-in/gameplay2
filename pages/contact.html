@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111d">
+  <title>Contact | Gameplay2</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .contact-page {
+      width: min(900px, 92%);
+      margin: 45px auto;
+    }
+    .contact-hero, .contact-card {
+      background: #101f30;
+      border: 1px solid #243b50;
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 22px;
+    }
+    .contact-hero { text-align: center; }
+    .contact-page h1, .contact-page h2 {
+      color: #00cfff;
+    }
+    .contact-page p {
+      color: #d0dce8;
+      line-height: 1.8;
+    }
+    .contact-link {
+      display: inline-block;
+      margin: 8px 8px 8px 0;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #00cfff;
+      color: #04121c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .contact-note {
+      color: #a9bacb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span>GAMEPLAY<span class="green">2</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="./all-games.html">All Games</a>
+        <a href="./progress.html">My Progress</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-small" id="themeToggle">☀️</button>
+        <button class="btn btn-small" id="soundToggle">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contact-page">
+    <section class="contact-hero">
+      <h1>Contact Gameplay2</h1>
+      <p>Have a suggestion, found a problem, or want to share your feedback?</p>
+      <p>Connect with us through our official social page.</p>
+    </section>
+
+    <section class="contact-card">
+      <h2>Instagram</h2>
+      <p>Follow Gameplay2 and send your feedback through Instagram.</p>
+      <a class="contact-link"
+         href="https://www.instagram.com/coder_raju.in/"
+         target="_blank" rel="noopener noreferrer">
+        Visit Instagram
+      </a>
+    </section>
+
+    <section class="contact-card">
+      <h2>CODER RAJU.in</h2>
+      <p>Visit our learning platform for coding lessons and projects.</p>
+      <a class="contact-link"
+         href="https://coder-raju-in.github.io/coder-raju/"
+         target="_blank" rel="noopener noreferrer">
+        Visit CODER RAJU.in
+      </a>
+    </section>
+
+    <section class="contact-card">
+      <h2>Feedback</h2>
+      <p>
+        You can share suggestions about new games, quiz questions,
+        learning topics, or website improvements through Instagram.
+      </p>
+      <p class="contact-note">
+        Note: Gameplay2 does not currently have an online contact form.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="currentYear"></span> Gameplay2. All rights reserved.</p>
+      <p>Play smart. Build real skills.</p>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
