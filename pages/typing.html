@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Improve your typing speed, accuracy and keyboard skills with Gameplay2 Typing Master Pro.">
+
+    <title>Typing Master Pro | GAMEPLAY2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .typing-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 15px 65px;
+        }
+
+        .typing-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .typing-heading h1 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 10px;
+        }
+
+        .typing-heading p {
+            color: var(--muted-text, #a9b8c8);
+            line-height: 1.6;
+        }
+
+        .typing-panel {
+            background: var(--card-bg, #101e2d);
+            border: 1px solid var(--border-color, #26394b);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .typing-label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 700;
+        }
+
+        .typing-select,
+        .typing-input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border-color, #26394b);
+            border-radius: 10px;
+            background: var(--bg-color, #07111d);
+            color: var(--text-color, #ffffff);
+            font: inherit;
+            outline: none;
+        }
+
+        .typing-select:focus,
+        .typing-input:focus {
+            border-color: #00cfff;
+        }
+
+        .typing-input {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .target-text {
+            min-height: 105px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(0,207,255,.07);
+            border: 1px solid rgba(0,207,255,.2);
+            font-size: 20px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            letter-spacing: .4px;
+        }
+
+        .target-text .correct {
+            color: #22c55e;
+        }
+
+        .target-text .incorrect {
+            color: #ef4444;
+            text-decoration: underline;
+        }
+
+        .target-text .current {
+            background: rgba(0,207,255,.25);
+            border-radius: 3px;
+        }
+
+        .typing-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .typing-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .typing-stat {
+            text-align: center;
+            padding: 15px 8px;
+            border-radius: 12px;
+            background: rgba(0,207,255,.07);
+            border: 1px solid var(--border-color, #26394b);
+        }
+
+        .typing-stat strong {
+            display: block;
+            color: #00cfff;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .typing-stat span {
+            font-size: 12px;
+            color: var(--muted-text, #a9b8c8);
+        }
+
+        .typing-progress {
+            height: 9px;
+            border-radius: 20px;
+            background: rgba(128,128,128,.2);
+            overflow: hidden;
+            margin-top: 18px;
+        }
+
+        .typing-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #00cfff;
+            transition: width .15s;
+        }
+
+        .keyboard {
+            display: grid;
+            gap: 6px;
+            margin-top: 18px;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .key {
+            flex: 1;
+            max-width: 55px;
+            min-width: 0;
+            min-height: 42px;
+            padding: 5px 2px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color, #26394b);
+            background: var(--bg-color, #07111d);
+            color: var(--text-color, #fff);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .key.active {
+            background: #00cfff;
+            color: #04121c;
+            border-color: #00cfff;
+        }
+
+        .key.wide {
+            max-width: 110px;
+        }
+
+        .key.space {
+            max-width: 280px;
+            flex: 4;
+        }
+
+        .typing-message {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 10px;
+            background: rgba(0,207,255,.08);
+            line-height: 1.6;
+        }
+
+        .typing-message.success {
+            color: #22c55e;
+        }
+
+        .typing-message.error {
+            color: #ef4444;
+        }
+
+        .typing-help {
+            color: var(--muted-text, #a9b8c8);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .typing-panel {
+                padding: 15px;
+            }
+
+            .typing-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .target-text {
+                font-size: 17px;
+            }
+
+            .key {
+                min-height: 35px;
+                font-size: 10px;
+            }
+
+            .keyboard-row {
+                gap: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">&lt;/&gt;</span>
+            <span>GAMEPLAY<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./typing.html">Typing</a>
+            <a href="./quiz.html">Quiz</a>
+            <a href="./progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-outline" id="themeToggle" type="button">🌙 Dark</button>
+            <button class="btn btn-outline" id="soundToggle" type="button">🔊 Sound On</button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="typing-page">
+
+    <div class="typing-heading">
+        <span class="game-tag">12 PRACTICE MODES</span>
+        <h1>Typing <span class="green">Master Pro</span></h1>
+        <p>Practice every day. Improve your speed and accuracy.</p>
+    </div>
+
+
+    <section class="typing-panel">
+
+        <label class="typing-label" for="typingMode">Choose Typing Mode</label>
+
+        <select class="typing-select" id="typingMode">
+            <option value="uppercase">1. A-Z Capital Letters</option>
+            <option value="lowercase">2. a-z Small Letters</option>
+            <option value="mixed">3. Mixed Letters</option>
+            <option value="words">4. Words Practice</option>
+            <option value="sentences">5. Sentences Practice</option>
+            <option value="paragraph">6. Paragraph Practice</option>
+            <option value="numbers">7. Numbers Practice</option>
+            <option value="symbols">8. Symbols Practice</option>
+            <option value="coding">9. Coding Practice</option>
+            <option value="speed">10. Speed Challenge</option>
+            <option value="accuracy">11. Accuracy Challenge</option>
+            <option value="time">12. Time Challenge</option>
+        </select>
+
+        <div style="margin-top:18px;">
+            <label class="typing-label" for="typingDifficulty">Difficulty</label>
+            <select class="typing-select" id="typingDifficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div style="margin-top:18px;">
+            <label class="typing-label" for="typingDuration">Time Limit</label>
+            <select class="typing-select" id="typingDuration">
+                <option value="60">1 Minute</option>
+                <option value="120">2 Minutes</option>
+                <option value="180">3 Minutes</option>
+            </select>
+        </div>
+
+        <div class="typing-controls">
+            <button class="btn btn-primary" id="startTyping" type="button">
+                Start Practice
+            </button>
+
+            <button class="btn btn-outline" id="newTyping" type="button">
+                New Text
+            </button>
+        </div>
+
+    </section>
+
+
+    <section class="typing-panel">
+
+        <h2 style="margin-bottom:15px;">Your Typing Text</h2>
+
+        <div class="target-text" id="targetText">
+            Select a mode and press Start Practice.
+        </div>
+
+        <textarea
+            class="typing-input"
+            id="typingInput"
+            placeholder="Click Start Practice, then type the text shown above..."
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            disabled
+        ></textarea>
+
+        <div class="typing-help">
+            You can use your physical keyboard or the on-screen keyboard.
+            Your typing progress will be measured automatically.
+        </div>
+
+        <div class="typing-progress">
+            <div class="typing-progress-bar" id="typingProgress"></div>
+        </div>
+
+        <div class="typing-stats">
+
+            <div class="typing-stat">
+                <strong id="typingWPM">0</strong>
+                <span>WPM</span>
+            </div>
+
+            <div class="typing-stat">
+                <strong id="typingCPM">0</strong>
+                <span>CPM</span>
+            </div>
+
+            <div class="typing-stat">
+                <strong id="typingAccuracy">100%</strong>
+                <span>Accuracy</span>
+            </div>
+
+            <div class="typing-stat">
+                <strong id="typingMistakes">0</strong>
+                <span>Mistakes</span>
+            </div>
+
+        </div>
+
+        <div class="typing-controls">
+            <button class="btn btn-outline" id="pauseTyping" type="button" disabled>
+                Pause
+            </button>
+
+            <button class="btn btn-outline" id="resetTyping" type="button">
+                Reset
+            </button>
+        </div>
+
+        <div class="typing-message" id="typingMessage" aria-live="polite">
+            Ready to practice.
+        </div>
+
+    </section>
+
+
+    <section class="typing-panel">
+
+        <h2>On-Screen Keyboard</h2>
+
+        <p class="typing-help">
+            Tap the keys below to practise typing.
+            The physical keyboard works too.
+        </p>
+
+        <div class="keyboard" id="onScreenKeyboard">
+
+            <div class="keyboard-row">
+                <button class="key">Q</button>
+                <button class="key">W</button>
+                <button class="key">E</button>
+                <button class="key">R</button>
+                <button class="key">T</button>
+                <button class="key">Y</button>
+                <button class="key">U</button>
+                <button class="key">I</button>
+                <button class="key">O</button>
+                <button class="key">P</button>
+            </div>
+
+            <div class="keyboard-row">
+                <button class="key">A</button>
+                <button class="key">S</button>
+                <button class="key">D</button>
+                <button class="key">F</button>
+                <button class="key">G</button>
+                <button class="key">H</button>
+                <button class="key">J</button>
+                <button class="key">K</button>
+                <button class="key">L</button>
+            </div>
+
+            <div class="keyboard-row">
+                <button class="key">Z</button>
+                <button class="key">X</button>
+                <button class="key">C</button>
+                <button class="key">V</button>
+                <button class="key">B</button>
+                <button class="key">N</button>
+                <button class="key">M</button>
+            </div>
+
+            <div class="keyboard-row">
+                <button class="key wide" data-key="Backspace">⌫</button>
+                <button class="key space" data-key=" ">SPACE</button>
+                <button class="key wide" data-key="Enter">ENTER</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div style="text-align:center;margin-top:20px;">
+        <a href="./all-games.html" class="btn btn-outline">← Back to All Games</a>
+        <a href="../index.html" class="btn btn-outline">Home</a>
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span> GAMEPLAY2.
+            Learn, Play and Improve.
+        </p>
+    </div>
+</footer>
+
+
+<script src="../js/app.js"></script>
+<script src="../js/typing.js"></script>
+
+</body>
+</html>
