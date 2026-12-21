@@ -1,20 +1,33 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    
-    <meta name="google-site-verification" content="lRTTAsGKZVFNlR5AqzpQ_URLOdBbqajREy70EGECTVI" />
+    <!-- GOOGLE SITE VERIFICATION -->
+    <meta name="google-site-verification" content="lRTTAsGKZVFNlR5AqzpQ_URLOdBbqajREy70EGECTVI">
 
+    <!-- SEO TITLE -->
+    <title>GAMEPLAY2 | Online Games, Quizzes & Learning</title>
 
-    <title>GAMEPLAY2 | G2 Play Smart. Build Real Skills.</title>
+    <!-- SEO DESCRIPTION -->
+    <meta name="description" content="Explore free online games, quizzes, typing practice, computer skills, binary numbers, mathematics and Python learning on GAMEPLAY2. Play smart and build real skills.">
 
-    <meta name="description" content="Play games, improve typing speed, learn computer skills, practice binary numbers and explore Python with Gameplay2.">
+    <!-- SEO KEYWORDS -->
+    <meta name="keywords" content="GAMEPLAY2, online games, free quiz, computer quiz, typing practice, Python learning, binary numbers, educational games, math games">
 
+    <meta name="author" content="GAMEPLAY2">
+    <meta name="robots" content="index, follow">
+
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://coder-raju-in.github.io/gameplay2/">
+
+    <!-- THEME -->
     <meta name="theme-color" content="#07111d">
 
+    <!-- PWA -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,18 +36,25 @@
     <link rel="icon" href="./assets/icon/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/icon/icon-192.png">
 
+    <!-- OPEN GRAPH / SOCIAL SHARING -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GAMEPLAY2 | Online Games, Quizzes & Learning">
+    <meta property="og:description" content="Play games, practice typing, solve quizzes and learn computer skills with GAMEPLAY2.">
+    <meta property="og:url" content="https://coder-raju-in.github.io/gameplay2/">
+    <meta property="og:site_name" content="GAMEPLAY2">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/responsive.css">
 
+    <!-- SERVICE WORKER -->
     <script>
-        /* PWA SERVICE WORKER REGISTRATION */
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", function () {
                 navigator.serviceWorker.register("./sw.js", {
                     scope: "./"
                 }).then(function (registration) {
-                    console.log("Gameplay2 Service Worker registered.");
-
+                    console.log("GAMEPLAY2 Service Worker registered.");
                     registration.update();
                 }).catch(function (error) {
                     console.error("Service Worker error:", error);
@@ -43,6 +63,7 @@
         }
     </script>
 </head>
+
 
 <body>
 
