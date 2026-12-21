@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Learn about Gameplay2, an educational gaming and coding practice platform.">
+
+    <title>About Gameplay2 | Learn, Play & Grow</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        body {
+            background: #07111d;
+            color: #eaf4ff;
+        }
+
+        .about-page {
+            width: min(100% - 28px, 1050px);
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .about-hero {
+            margin: 30px 0;
+            padding: 48px 25px;
+            text-align: center;
+            border: 1px solid #16415a;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #102d45, #07111d);
+        }
+
+        .about-hero h1 {
+            font-size: clamp(34px, 6vw, 48px);
+            margin: 15px 0;
+        }
+
+        .about-hero p {
+            color: #b5c8d9;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .about-tag {
+            color: #00cfff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .about-panel {
+            padding: 25px;
+            margin-bottom: 22px;
+            background: #101f30;
+            border: 1px solid #203b52;
+            border-radius: 16px;
+        }
+
+        .about-panel h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .about-panel p {
+            color: #b5c8d9;
+            line-height: 1.8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .about-card {
+            padding: 20px;
+            background: #071522;
+            border: 1px solid #24445d;
+            border-radius: 13px;
+        }
+
+        .about-card .emoji {
+            font-size: 30px;
+        }
+
+        .about-card h3 {
+            color: #00cfff;
+            margin: 12px 0 8px;
+        }
+
+        .about-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .about-features {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0;
+        }
+
+        .about-features li {
+            padding: 12px 10px;
+            margin-bottom: 9px;
+            background: #071522;
+            border: 1px solid #203b52;
+            border-radius: 9px;
+            color: #c9d9e8;
+        }
+
+        .about-features li::before {
+            content: "✓";
+            color: #00cfff;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .about-contact {
+            text-align: center;
+            background: linear-gradient(135deg, #102a3d, #0b1a2a);
+        }
+
+        .about-contact p {
+            margin-bottom: 20px;
+        }
+
+        .about-contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .about-contact-links a {
+            text-decoration: none;
+        }
+
+        .about-note {
+            padding: 16px;
+            background: #102a3d;
+            border-left: 4px solid #00cfff;
+            border-radius: 8px;
+            color: #cce7f5;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 750px) {
+            .about-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-panel {
+                padding: 19px;
+            }
+
+            .about-hero {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">G</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./progress.html">My Progress</a>
+            <a href="./about.html" aria-current="page">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-small" id="themeToggle" type="button">Theme</button>
+            <button class="btn btn-small" id="soundToggle" type="button">Sound</button>
+        </div>
+
+    </div>
+</header>
+
+<main class="about-page">
+
+    <section class="about-hero">
+        <span class="about-tag">WELCOME TO GAMEPLAY2</span>
+
+        <h1>About <span class="green">Gameplay2</span></h1>
+
+        <p>
+            Play smart. Build real skills.
+            Gameplay2 is an educational gaming and learning platform
+            designed to make learning technology, coding and computer
+            skills more interesting.
+        </p>
+
+        <a href="./all-games.html" class="btn btn-primary">
+            Explore Games
+        </a>
+    </section>
+
+    <section class="about-panel">
+        <h2>🌟 What is Gameplay2?</h2>
+
+        <p>
+            Gameplay2 brings learning and entertainment together.
+            Users can practice typing, improve calculation skills,
+            solve memory challenges, explore computer knowledge
+            and learn programming.
+        </p>
+
+        <p>
+            The platform is designed to be simple and accessible,
+            including for beginners who are starting their learning journey.
+        </p>
+    </section>
+
+    <section class="about-panel">
+        <h2>🎯 Our Purpose</h2>
+
+        <p>
+            Our goal is to make skill development more enjoyable.
+            We want learners to explore new topics, practice regularly
+            and build confidence through interactive activities.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <span class="emoji">📚</span>
+                <h3>Learn</h3>
+                <p>Explore programming, computer knowledge and educational topics.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🎮</span>
+                <h3>Play</h3>
+                <p>Enjoy interactive games, quizzes and brain-training activities.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🚀</span>
+                <h3>Improve</h3>
+                <p>Practice regularly and work towards improving your personal scores.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-panel">
+        <h2>🧩 What Can You Explore?</h2>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <span class="emoji">⌨️</span>
+                <h3>Typing Master</h3>
+                <p>Practice typing speed and accuracy.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🧠</span>
+                <h3>Memory Match</h3>
+                <p>Challenge your memory with matching cards.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">➗</span>
+                <h3>Quick Math</h3>
+                <p>Practice arithmetic with timed challenges.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">💻</span>
+                <h3>Computer Practice</h3>
+                <p>Explore computer and technology knowledge.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🔢</span>
+                <h3>Binary Practice</h3>
+                <p>Understand binary and number systems.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🐍</span>
+                <h3>Python Lab</h3>
+                <p>Start learning Python programming.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🏆</span>
+                <h3>Quiz Center</h3>
+                <p>Test your knowledge across different subjects.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">⚡</span>
+                <h3>Shortcut Master</h3>
+                <p>Practice useful computer keyboard shortcuts.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="emoji">🌐</span>
+                <h3>External Games</h3>
+                <p>Discover more educational games and coding platforms.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-panel">
+        <h2>✨ Platform Features</h2>
+
+        <ul class="about-features">
+            <li>Responsive design for phones, tablets and computers.</li>
+            <li>Installable Progressive Web App (PWA).</li>
+            <li>Dark and light theme options.</li>
+            <li>Sound settings for supported activities.</li>
+            <li>Personal progress saved on the current device.</li>
+            <li>Educational games and coding practice.</li>
+            <li>No account required for the basic learning experience.</li>
+        </ul>
+
+        <p class="about-note">
+            Some features may require an internet connection.
+            Device-based progress can be lost if browser or website
+            data is cleared, or when using another device.
+        </p>
+    </section>
+
+    <section class="about-panel about-contact">
+        <h2>📩 Connect With Us</h2>
+
+        <p>
+            Follow Gameplay2 and explore more learning projects.
+            For questions or suggestions, visit our contact page.
+        </p>
+
+        <div class="about-contact-links">
+            <a
+                class="btn btn-primary"
+                href="https://www.instagram.com/coder_raju.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Instagram ↗
+            </a>
+
+            <a class="btn btn-secondary" href="./contact.html">
+                Contact Us
+            </a>
+
+            <a
+                class="btn btn-secondary"
+                href="https://coder-raju-in.github.io/coder-raju/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                CODER RAJU.in ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span>
+            Gameplay2. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="./all-games.html">All Games</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>
