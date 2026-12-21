@@ -1,70 +1,52 @@
-const $ = (s) => document.querySelector(s);
-const mainNav = $("#mainNav");
-$("#menuBtn").addEventListener("click", () => mainNav.classList.toggle("open"));
-mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("open")));
-$("#year").textContent = new Date().getFullYear();
-$("#themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("light-theme");
-  $("#themeToggle").textContent = document.body.classList.contains("light-theme") ? "☾" : "☼";
-});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pages=$$('.page');
+function route(){let id=location.hash.slice(1)||'home';pages.forEach(p=>p.classList.toggle('active',p.id===id));$('#nav').classList.remove('open');}
+window.addEventListener('hashchange',route);route();
+$('#year') && ($('#year').textContent=new Date().getFullYear());
+$('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+$('#themeToggle').onclick=()=>document.body.classList.toggle('light');
 
-const modal = $("#gameModal"), content = $("#gameContent"), title = $("#modalTitle");
-$("#closeModal").addEventListener("click", closeGame);
-modal.addEventListener("click", e => { if(e.target === modal) closeGame(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) closeGame(); });
-function closeGame(){ modal.hidden = true; content.innerHTML = ""; }
-function openGame(name){ modal.hidden = false; content.innerHTML = ""; ({typing:typingGame,memory:memoryGame,shortcuts:shortcutGame,math:mathGame}[name] || (()=>{}))(); }
+const texts={
+lesson:['asdf jkl; asdf jkl; fjdk slak','the quick brown fox jumps over the lazy dog','practice makes progress when you stay focused'],
+test:['Typing speed improves with regular practice. Keep your eyes on the screen and use the correct fingers.','A computer is a useful tool for learning, creating, communicating and solving problems.'],
+numbers:['12345 67890 09876 54321','! @ # $ % ^ & * ( ) _ + ='],
+paragraph:['Computer skills are useful in education, work and everyday life. Practise a little every day and your confidence will grow.'],
+code:['for i in range(1, 6): print(i)','def greet(name):\\n    print("Hello", name)'],
+finger:['fff jjj ddd kkk sss lll aaa ;;;','asdf jkl; asdf jkl;']
+};
+let mode='lesson',timer=null,seconds=60,started=false;
+function setText(){let list=texts[mode]||texts.lesson;$('#prompt').textContent=list[Math.floor(Math.random()*list.length)];}
+function setMode(m){mode=m;$$('[data-mode]').forEach(b=>b.classList.toggle('chosen',b.dataset.mode===m));$('#modeLabel').textContent=m.toUpperCase()+' MODE';$('#typingTitle').textContent=({lesson:'Home Row Basics',test:'Typing Speed Test',numbers:'Numbers & Symbols',paragraph:'Paragraph Practice',code:'Code Typing',finger:'Keyboard Drill'})[m];seconds=+$ ('#duration').value;$('#timeLeft').textContent=seconds+'s';$('#typingInput').value='';$('#typingInput').disabled=true;$('#wpm').textContent='0';$('#accuracy').textContent='100%';$('#errors').textContent='0';$('#typingResult').textContent='Press Start / Restart to begin.';setText();}
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));setMode('lesson');
+$('#newText').onclick=()=>{setText();$('#typingInput').value='';};
+function finish(){clearInterval(timer);timer=null;$('#typingInput').disabled=true;let elapsed=Math.max(1,(+$ ('#duration').value-seconds));let typed=$('#typingInput').value;let wpm=Math.round((typed.trim().length/5)/(elapsed/60));$('#typingResult').textContent=`Finished — ${wpm} WPM. Accuracy: ${$('#accuracy').textContent}.`;}
+$('#startTyping').onclick=()=>{clearInterval(timer);seconds=+$ ('#duration').value;started=true;$('#typingInput').disabled=false;$('#typingInput').value='';$('#typingInput').focus();$('#timeLeft').textContent=seconds+'s';$('#typingResult').textContent='Typing session running...';timer=setInterval(()=>{seconds--;$('#timeLeft').textContent=seconds+'s';if(seconds<=0)finish();},1000);};
+$('#typingInput').addEventListener('input',()=>{if(!started)return;let val=$('#typingInput').value, target=$('#prompt').textContent;let err=0;for(let i=0;i<val.length;i++)if(val[i]!==target[i])err++;let elapsed=Math.max(1,+$('#duration').value-seconds);$('#errors').textContent=err;$('#accuracy').textContent=(val.length?Math.max(0,Math.round((val.length-err)/val.length*100)):100)+'%';$('#wpm').textContent=Math.round(val.trim().length/5/(elapsed/60));if(val.length>=target.length)finish();});
+$('#duration').onchange=()=>{seconds=+$('#duration').value;$('#timeLeft').textContent=seconds+'s';};
+function full(el){if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.();}
+$('#typingFullscreen').onclick=()=>full($('#typingWorkspace'));$('#pythonFullscreen').onclick=()=>full($('#pythonWorkspace'));
+$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.classList.toggle('chosen',x===b));$$('#activityGrid article').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter);});
+const overlay=$('#gameOverlay'), body=$('#gameBody');
+function openGame(type){overlay.hidden=false;body.innerHTML='';$('#gameTitle').textContent=({shortcuts:'Shortcut Challenge',keys:'Key Finder',mouse:'Mouse Accuracy',hardware:'Hardware Quiz',files:'File & Folder Practice',software:'Software & OS Quiz',memory:'Memory Match',math:'Quick Math',binary:'Binary Basics'})[type]||'Practice';({shortcuts:quizShortcuts,keys:quizKeys,hardware:quizHardware,files:quizFiles,software:quizSoftware,memory:memoryGame,math:mathGame,binary:binaryGame,mouse:mouseGame}[type]||quizHardware)();}
+$$('.launch').forEach(b=>b.onclick=()=>openGame(b.dataset.activity));
+function closeGame(){overlay.hidden=true;body.innerHTML='';if(document.fullscreenElement)document.exitFullscreen?.();}
+$('#closeGame').onclick=closeGame;$('#gameFullscreen').onclick=()=>full($('#gameWindow'));overlay.addEventListener('click',e=>{if(e.target===overlay)closeGame();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeGame();});
+const quiz={
+shortcuts:[['Copy selected item?',['Ctrl + C','Ctrl + V','Ctrl + X'],'Ctrl + C'],['Paste?',['Ctrl + P','Ctrl + V','Ctrl + A'],'Ctrl + V'],['Undo?',['Ctrl + Z','Ctrl + Y','Alt + F4'],'Ctrl + Z'],['Switch apps in Windows?',['Alt + Tab','Ctrl + S','Win + L'],'Alt + Tab'],['Save a document?',['Ctrl + S','Ctrl + D','Ctrl + N'],'Ctrl + S']],
+keys:[['Which key inserts a blank space?',['Shift','Spacebar','Tab'],'Spacebar'],['Which key removes characters to the left?',['Backspace','Delete','Enter'],'Backspace'],['Which key starts a new line?',['Esc','Enter','Caps Lock'],'Enter']],
+hardware:[['Which component performs most processing?',['CPU','Monitor','Keyboard'],'CPU'],['Which memory is temporary?',['SSD','RAM','DVD'],'RAM'],['Which is an output device?',['Mouse','Microphone','Monitor'],'Monitor']],
+files:[['Which action makes a duplicate of a file?',['Copy and Paste','Rename','Delete'],'Copy and Paste'],['Which extension is commonly used for a PDF?',['.pdf','.mp3','.png'],' .pdf'.trim()],['Where are deleted files often placed first in Windows?',['Recycle Bin','Downloads','Taskbar'],'Recycle Bin']],
+software:[['Which is an operating system?',['Windows','Google Chrome','PowerPoint'],'Windows'],['Which app is mainly used to browse websites?',['Browser','Calculator','Paint'],'Browser'],['Which is an example of application software?',['Word processor','CPU','RAM'],'Word processor']]
+};
+function quizRun(items){let i=0,score=0;function show(){if(i>=items.length){body.innerHTML=`<h2>Practice complete</h2><p class="feedback">Your score: ${score} / ${items.length}</p><button class="btn" id="again">Try again</button>`;$('#again').onclick=()=>quizRun(items);return;}let q=items[i];body.innerHTML=`<small>QUESTION ${i+1} / ${items.length}</small><h2>${q[0]}</h2>${q[1].map(a=>`<button class="option">${a}</button>`).join('')}<p class="feedback" id="feedback"></p>`;$$('.option').forEach(b=>b.onclick=()=>{let ok=b.textContent===q[2];if(ok)score++;$('#feedback').textContent=ok?'Correct!':'Correct answer: '+q[2];$$('.option').forEach(x=>x.disabled=true);let n=document.createElement('button');n.className='btn';n.textContent='Next';n.onclick=()=>{i++;show();};body.append(n);});}show();}
+function quizShortcuts(){quizRun(quiz.shortcuts)}function quizKeys(){quizRun(quiz.keys)}function quizHardware(){quizRun(quiz.hardware)}function quizFiles(){quizRun(quiz.files)}function quizSoftware(){quizRun(quiz.software)}
+function mouseGame(){let score=0,left=20;body.innerHTML=`<h3>Click the cyan targets</h3><p>Targets left: <b id="left">20</b> · Score: <b id="score">0</b></p><div class="target-area" id="targetArea"></div>`;let area=$('#targetArea');function spawn(){if(left<=0){area.innerHTML='<h2>Session complete</h2>';return;}let t=document.createElement('button');t.className='target';t.style.left=Math.random()*85+'%';t.style.top=Math.random()*80+'%';t.onclick=()=>{score++;left--;$('#score').textContent=score;$('#left').textContent=left;spawn();};area.innerHTML='';area.append(t);}spawn();}
+function memoryGame(){let vals=['⌘','⌨','🖱','▣','Py','01','⌘','⌨','🖱','▣','Py','01'].sort(()=>Math.random()-.5),first=null,lock=false,matches=0;body.innerHTML='<h3>Find all matching pairs</h3><div class="card-grid">'+vals.map((v,i)=>`<button class="memory-card" data-i="${i}">?</button>`).join('')+'</div><p id="memoryMsg" class="feedback">Matched: 0 / 6</p>';let cards=$$('.memory-card');cards.forEach(c=>c.onclick=()=>{if(lock||c.textContent!=='?')return;let v=vals[+c.dataset.i];c.textContent=v;if(!first){first=c;return;}if(vals[+first.dataset.i]===v){matches++;first=null;$('#memoryMsg').textContent=`Matched: ${matches} / 6`;if(matches===6)$('#memoryMsg').textContent='Excellent! All pairs matched.';}else{lock=true;let prev=first;first=null;setTimeout(()=>{c.textContent='?';prev.textContent='?';lock=false;},650);}});}
+function mathGame(){let a=0,b=0,score=0,round=0;function next(){if(round===10){body.innerHTML=`<h2>Finished!</h2><p class="feedback">Score: ${score} / 10</p><button class="btn" id="mathAgain">Play again</button>`;$('#mathAgain').onclick=mathGame;return;}a=2+Math.floor(Math.random()*30);b=1+Math.floor(Math.random()*20);body.innerHTML=`<small>QUESTION ${round+1}/10</small><h2>${a} + ${b} = ?</h2><input id="mathAnswer" type="number" placeholder="Your answer"><button class="btn" id="mathCheck">Check</button><p class="feedback" id="mathFeedback"></p>`;$('#mathCheck').onclick=()=>{let ok=+$('#mathAnswer').value===a+b;if(ok)score++;round++;$('#mathFeedback').textContent=ok?'Correct!':'Answer: '+(a+b);let n=document.createElement('button');n.className='btn';n.textContent='Next';n.onclick=next;body.append(n);$('#mathCheck').disabled=true;};}next();}
+function binaryGame(){let n=5+Math.floor(Math.random()*26);body.innerHTML=`<h3>Convert binary to decimal</h3><h2>${n.toString(2)}</h2><input id="binaryAnswer" type="number" placeholder="Decimal value"><button class="btn" id="binaryCheck">Check</button><p id="binaryFeedback" class="feedback"></p><button class="btn ghost" id="binaryNext">New question</button>`;$('#binaryCheck').onclick=()=>$('#binaryFeedback').textContent=+$('#binaryAnswer').value===n?'Correct!':'Not quite. Answer: '+n;$('#binaryNext').onclick=binaryGame;}
 
-document.querySelectorAll("[data-game]").forEach(b => b.addEventListener("click", () => openGame(b.dataset.game)));
-
-function typingGame(){
- title.textContent = "Typing Sprint";
- const phrases = ["Practice makes progress.","Small steps build big skills.","Keep your focus and keep learning.","The quick brown fox jumps over the lazy dog."];
- const phrase = phrases[Math.floor(Math.random()*phrases.length)];
- content.innerHTML = `<div class="game-area"><p>Type the sentence below as accurately as you can.</p><div class="game-word" id="typingPhrase"></div><input id="typingInput" placeholder="Start typing…" autocomplete="off"><p class="feedback" id="typingFeedback">Timer starts when you type.</p><button id="typingAgain">New sentence</button></div>`;
- $("#typingPhrase").textContent = phrase;
- const input=$("#typingInput"), feedback=$("#typingFeedback"); let start=null, done=false;
- input.addEventListener("input",()=>{if(!start)start=Date.now(); if(input.value===phrase&&!done){done=true;const sec=Math.max(1,(Date.now()-start)/1000);const wpm=Math.round(phrase.split(" ").length/(sec/60));feedback.textContent=`Completed! Approx. ${wpm} words per minute.`;}else feedback.textContent=phrase.startsWith(input.value)?"Keep going…":"Check your typing and try to match the sentence.";});
- $("#typingAgain").onclick=typingGame; input.focus();
-}
-function memoryGame(){
- title.textContent="Memory Match";
- const symbols=["◆","●","▲","★","✚","♥","☀","■"]; let deck=[...symbols,...symbols].sort(()=>Math.random()-.5), first=null, lock=false, matched=0, moves=0;
- content.innerHTML=`<div class="game-area"><p>Find all 8 matching pairs. Select two cards at a time.</p><p id="memoryScore">Moves: 0 · Pairs: 0/8</p><div class="memory-board" id="memoryBoard"></div><p class="feedback" id="memoryFeedback"></p><button id="memoryAgain">Shuffle and restart</button></div>`;
- const board=$("#memoryBoard");
- deck.forEach((symbol,i)=>{const btn=document.createElement("button");btn.className="memory-tile";btn.textContent="?";btn.setAttribute("aria-label","Hidden card");btn.onclick=()=>{if(lock||btn.classList.contains("matched")||btn===first||btn.textContent!=="?")return;btn.textContent=symbol;btn.setAttribute("aria-label",symbol);if(!first){first=btn;return;}moves++;if(first.textContent===symbol){first.classList.add("matched");btn.classList.add("matched");matched++;first=null;$("#memoryFeedback").textContent=matched===8?"Great work — all pairs found!": "A match!";}else{lock=true;const prev=first;first=null;setTimeout(()=>{prev.textContent="?";btn.textContent="?";prev.setAttribute("aria-label","Hidden card");btn.setAttribute("aria-label","Hidden card");lock=false;},650);}$("#memoryScore").textContent=`Moves: ${moves} · Pairs: ${matched}/8`;};board.appendChild(btn);});
- $("#memoryAgain").onclick=memoryGame;
-}
-const shortcutQuestions=[
- {q:"Which shortcut copies selected text or a file?",o:["Ctrl + C","Ctrl + V","Ctrl + Z","Ctrl + P"],a:0,why:"Ctrl + C is the common Copy shortcut."},
- {q:"Which shortcut pastes copied content?",o:["Ctrl + X","Ctrl + V","Ctrl + A","Ctrl + S"],a:1,why:"Ctrl + V pastes copied or cut content."},
- {q:"Which shortcut selects everything in the current area?",o:["Ctrl + A","Ctrl + F","Ctrl + N","Ctrl + W"],a:0,why:"Ctrl + A means Select All."},
- {q:"Which shortcut usually saves the current file?",o:["Ctrl + P","Ctrl + S","Ctrl + D","Ctrl + R"],a:1,why:"Ctrl + S saves the current document or file."},
- {q:"Which shortcut undoes the last action?",o:["Ctrl + Y","Ctrl + U","Ctrl + Z","Ctrl + H"],a:2,why:"Ctrl + Z is Undo."}
-];
-function shortcutGame(){
- title.textContent="Shortcut Master";let index=0,score=0;
- function render(){const q=shortcutQuestions[index];content.innerHTML=`<div class="game-area"><p>Question ${index+1} of ${shortcutQuestions.length} · Score ${score}</p><h3>${q.q}</h3><div class="choice-list">${q.o.map((v,i)=>`<button data-choice="${i}">${v}</button>`).join("")}</div><p class="feedback" id="shortcutFeedback"></p></div>`;content.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{content.querySelectorAll("[data-choice]").forEach(x=>x.disabled=true);const correct=Number(b.dataset.choice)===q.a;if(correct)score++;$("#shortcutFeedback").textContent=(correct?"Correct! ":"Not quite. ")+q.why;const next=document.createElement("button");next.textContent=index===shortcutQuestions.length-1?"See result":"Next question";next.onclick=()=>{index++;if(index<shortcutQuestions.length)render();else content.innerHTML=`<div class="game-area"><h3>Round complete!</h3><div class="game-word">${score} / ${shortcutQuestions.length}</div><p>You got ${score} correct answers.</p><button id="shortcutAgain">Play again</button></div>`,$("#shortcutAgain").onclick=shortcutGame;};content.querySelector(".game-area").appendChild(next);});}
- render();
-}
-function mathGame(){
- title.textContent="Quick Math";let score=0,round=0,answer=0;
- function next(){round++;if(round>8){content.innerHTML=`<div class="game-area"><h3>Round complete!</h3><div class="game-word">${score} / 8</div><p>Your score. Keep practising to improve.</p><button id="mathAgain">Play again</button></div>`;$("#mathAgain").onclick=mathGame;return;}
- const a=2+Math.floor(Math.random()*18),b=2+Math.floor(Math.random()*12),op=Math.random()>.5?"+":"×";answer=op==="+"?a+b:a*b;
- content.innerHTML=`<div class="game-area"><p>Question ${round} of 8 · Score ${score}</p><div class="game-word">${a} ${op} ${b} = ?</div><input id="mathAnswer" type="number" inputmode="numeric" placeholder="Your answer"><p class="feedback" id="mathFeedback"></p><button id="mathSubmit">Check answer</button></div>`;
- const check=()=>{const val=Number($("#mathAnswer").value);if($("#mathAnswer").value.trim()==="")return; if(val===answer){score++;$("#mathFeedback").textContent="Correct!";}else $("#mathFeedback").textContent=`Good try. The answer was ${answer}.`;$("#mathSubmit").textContent="Next";$("#mathSubmit").onclick=next;};$("#mathSubmit").onclick=check;$("#mathAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")check();});
- }
- next();
-}
-
-const defaultPython = `name = "Player"\nprint("Hello, " + name + "!")\nprint("Welcome to Gameplay2")`;
-$("#resetPython").onclick=()=>{$("#pythonCode").value=defaultPython;$("#pythonOutput").textContent="Your output will appear here.";$("#outputStatus").textContent="Waiting for code…";$("#pyStatus").textContent="READY";};
-let pyodidePromise=null;
-async function getPython(){if(!pyodidePromise){$("#pyStatus").textContent="LOADING";pyodidePromise=loadPyodide();}return pyodidePromise;}
-$("#runPython").addEventListener("click",async()=>{
- const run=$("#runPython"),out=$("#pythonOutput"),status=$("#outputStatus"),code=$("#pythonCode").value;
- run.disabled=true;run.textContent="Running…";$("#pyStatus").textContent="WORKING";status.textContent="Starting Python…";out.textContent="";
- try{const py=await getPython();let lines=[];py.setStdout({batched:s=>lines.push(s)});py.setStderr({batched:s=>lines.push(s)});await py.runPythonAsync(code);out.textContent=lines.join("\n")||"(Program finished with no printed output.)";status.textContent="Finished";$("#pyStatus").textContent="DONE";}
- catch(err){out.textContent=String(err);status.textContent="Check your code";$("#pyStatus").textContent="ERROR";}
- finally{run.disabled=false;run.textContent="▶ Run code";}
-});
+const defaultCode=$('#pythonCode').value;let pyodide=null,runId=0;
+async function runPython(){let thisRun=++runId;$('#pythonStatus').textContent='Loading Python...';$('#pythonOutput').textContent='';try{if(!pyodide)pyodide=await loadPyodide();if(thisRun!==runId)return;let inputQueue=[];pyodide.setStdin({stdin:()=>inputQueue.shift()??null});pyodide.setStdout({batched:s=>$('#pythonOutput').textContent+=s});pyodide.setStderr({batched:s=>$('#pythonOutput').textContent+=s});let code=$('#pythonCode').value;$('#pythonStatus').textContent='Running';await pyodide.runPythonAsync(code);$('#pythonStatus').textContent='Finished';}catch(e){$('#pythonOutput').textContent+='\\n'+e;$('#pythonStatus').textContent='Error';}}
+$('#runPython').onclick=runPython;$('#stopPython').onclick=()=>{runId++;$('#pythonStatus').textContent='Stopped';};$('#resetPython').onclick=()=>{$('#pythonCode').value=defaultCode;$('#pythonOutput').textContent='';$('#pythonStatus').textContent='Ready';};$('#clearOutput').onclick=()=>$('#pythonOutput').textContent='';$('#sendInput').onclick=()=>{let v=$('#pythonInput').value;$('#pythonOutput').textContent+='\\n'+v+'\\n';$('#pythonInput').value='';};
+$$('[data-snippet]').forEach(b=>b.onclick=()=>$('#pythonCode').value=b.dataset.snippet);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
