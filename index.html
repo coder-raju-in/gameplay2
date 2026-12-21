@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Gameplay2 — play computer practice games and learn Python through hands-on challenges.">
+  <title>Gameplay2 — Play. Practice. Level Up.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Gameplay2 home"><span class="brand-mark">G<span>2</span></span><span>GAMEPLAY<span class="cyan">2</span></span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#games">Games</a><a href="#python">Python Lab</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR DIGITAL PLAYGROUND</div>
+        <h1>Play smart.<br><span class="gradient-text">Build real skills.</span></h1>
+        <p>Sharpen your computer skills, challenge your mind, and take your first steps into Python — all in one place.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#games">Explore games <span>↗</span></a><a class="btn btn-ghost" href="#python">Open Python Lab</a></div>
+        <div class="hero-stats"><div><strong>04</strong><small>Practice games</small></div><i></i><div><strong>01</strong><small>Python playground</small></div><i></i><div><strong>FREE</strong><small>To get started</small></div></div>
+      </div>
+      <div class="hero-visual" aria-label="Decorative gaming dashboard illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card card-top"><span class="mini-icon">⌨</span><div><b>KEYBOARD</b><small>Skills unlocked</small></div><strong>+ XP</strong></div>
+        <div class="hero-console"><div class="console-head"><span></span><span></span><span></span><b>PLAYER / 001</b></div><div class="console-body"><div class="console-symbol">G<span>2</span></div><div class="console-lines"><i></i><i></i><i></i></div><div class="console-bottom"><span>READY TO PLAY</span><span class="pulse">●</span></div></div></div>
+        <div class="float-card card-bottom"><span class="mini-icon purple">⌘</span><div><b>PYTHON LAB</b><small>Learn by doing</small></div><strong>RUN ▶</strong></div>
+      </div>
+    </section>
+
+    <div class="ad-slot"><span>ADVERTISEMENT</span><b>Ad space</b><small>Your approved ad can appear here later. Gameplay will never be covered.</small></div>
+
+    <section class="section" id="games">
+      <div class="section-heading"><div><div class="eyebrow">THE ARCADE</div><h2>Choose your <span class="cyan">challenge.</span></h2><p>Quick practice sessions designed to make everyday computer skills stronger.</p></div><span class="section-count">01 — GAMES</span></div>
+      <div class="game-grid">
+        <article class="game-card"><div class="game-art art-typing"><span class="art-tag">SPEED</span><div class="keycap">A</div><div class="keycap key-two">S</div><div class="keycap key-three">D</div></div><div class="game-info"><div class="game-meta"><span>⌨ KEYBOARD</span><span>2–5 MIN</span></div><h3>Typing Sprint</h3><p>Test your typing speed and accuracy with a quick challenge.</p><button class="text-btn" data-game="typing">Play game <span>→</span></button></div></article>
+        <article class="game-card"><div class="game-art art-memory"><span class="art-tag">BRAIN</span><div class="memory-tiles"><i>?</i><i>◆</i><i>?</i><i>●</i></div></div><div class="game-info"><div class="game-meta"><span>🧠 MEMORY</span><span>2–4 MIN</span></div><h3>Memory Match</h3><p>Find matching pairs and train your focus and memory.</p><button class="text-btn" data-game="memory">Play game <span>→</span></button></div></article>
+        <article class="game-card"><div class="game-art art-shortcut"><span class="art-tag">COMPUTER BASICS</span><div class="shortcut-keys"><kbd>CTRL</kbd><b>+</b><kbd>C</kbd></div></div><div class="game-info"><div class="game-meta"><span>🖥 SHORTCUTS</span><span>2–5 MIN</span></div><h3>Shortcut Master</h3><p>Learn useful keyboard shortcuts through multiple-choice rounds.</p><button class="text-btn" data-game="shortcuts">Play game <span>→</span></button></div></article>
+        <article class="game-card"><div class="game-art art-number"><span class="art-tag">LOGIC</span><div class="number-display">2 × 8<span>= ?</span></div></div><div class="game-info"><div class="game-meta"><span>⚡ LOGIC</span><span>2–5 MIN</span></div><h3>Quick Math</h3><p>Warm up your brain with fast arithmetic questions.</p><button class="text-btn" data-game="math">Play game <span>→</span></button></div></article>
+      </div>
+    </section>
+
+    <div class="ad-slot ad-wide"><span>ADVERTISEMENT</span><b>Sponsored space</b><small>Reserved for a small banner — never an interruption.</small></div>
+
+    <section class="python-section" id="python">
+      <div class="python-copy"><div class="eyebrow">THE CODING ZONE</div><h2>Your first line of Python starts <span class="cyan">here.</span></h2><p>Experiment with code in your browser. Write a small program, press Run, and see the output. No account needed.</p><ul><li><span>✓</span> Beginner-friendly examples</li><li><span>✓</span> Real Python execution in your browser</li><li><span>✓</span> No installation required</li></ul><a class="btn btn-primary" href="#python-editor">Start coding <span>↗</span></a></div>
+      <div class="editor-card" id="python-editor"><div class="editor-top"><div class="window-dots"><i></i><i></i><i></i></div><span>main.py</span><span class="editor-status" id="pyStatus">READY</span></div><label class="sr-only" for="pythonCode">Python code editor</label><textarea id="pythonCode" spellcheck="false">name = "Player"
+print("Hello, " + name + "!")
+print("Welcome to Gameplay2")</textarea><div class="editor-actions"><button class="run-btn" id="runPython">▶ Run code</button><button class="reset-btn" id="resetPython">Reset</button></div><div class="output-head"><span>OUTPUT</span><span id="outputStatus">Waiting for code…</span></div><pre id="pythonOutput">Your output will appear here.</pre></div>
+    </section>
+
+    <section class="section about-section" id="about"><div class="about-panel"><div><div class="eyebrow">WHY GAMEPLAY2?</div><h2>Practice today.<br><span class="cyan">Progress tomorrow.</span></h2></div><p>Gameplay2 is a growing playground for computer practice and beginner coding. Start with a quick game, learn a shortcut, or experiment with Python at your own pace.</p></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">G<span>2</span></span><span>GAMEPLAY<span class="cyan">2</span></span></a><span>© <span id="year"></span> Gameplay2. Built for curious minds.</span><a href="#home">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="gameModal" hidden><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">ARCADE SESSION</div><h2 id="modalTitle">Game</h2></div><button class="close-btn" id="closeModal" aria-label="Close game">×</button></div><div id="gameContent"></div><div class="modal-ad">Small ad space · gameplay stays clear</div></section></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
