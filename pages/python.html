@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Learn Python programming step by step with Python Lab on Gameplay2.">
+
+    <title>Python Lab | Gameplay2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        body {
+            background: #07111d;
+            color: #eaf4ff;
+        }
+
+        .python-page {
+            width: min(100% - 28px, 1100px);
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .python-hero {
+            margin: 30px 0;
+            padding: 42px 24px;
+            text-align: center;
+            border: 1px solid #16415a;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #102d45, #07111d);
+        }
+
+        .python-hero h1 {
+            font-size: clamp(34px, 6vw, 48px);
+            margin: 15px 0;
+        }
+
+        .python-hero p {
+            color: #b5c8d9;
+            line-height: 1.7;
+        }
+
+        .python-tag {
+            color: #00cfff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .python-panel {
+            background: #101f30;
+            border: 1px solid #203b52;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .python-panel h2 {
+            margin-top: 0;
+        }
+
+        .python-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .python-card {
+            display: block;
+            padding: 20px;
+            background: #071522;
+            border: 1px solid #24445d;
+            border-radius: 13px;
+            color: #eaf4ff;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .python-card:hover {
+            border-color: #00cfff;
+            transform: translateY(-3px);
+        }
+
+        .python-card .emoji {
+            font-size: 30px;
+        }
+
+        .python-card h3 {
+            color: #00cfff;
+            margin: 12px 0 8px;
+        }
+
+        .python-card p {
+            color: #aebfd0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .python-code {
+            background: #050d16;
+            border: 1px solid #24445d;
+            border-radius: 12px;
+            padding: 18px;
+            overflow-x: auto;
+        }
+
+        .python-code pre {
+            color: #a9e8ff;
+            line-height: 1.8;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .python-code button {
+            margin-top: 15px;
+            padding: 9px 15px;
+            border: 1px solid #00cfff;
+            border-radius: 8px;
+            color: #00cfff;
+            background: #102a3d;
+            cursor: pointer;
+        }
+
+        .python-list {
+            color: #c1d0df;
+            line-height: 2;
+            padding-left: 22px;
+        }
+
+        .python-note {
+            padding: 16px;
+            background: #102a3d;
+            border-left: 4px solid #00cfff;
+            border-radius: 8px;
+            color: #cce7f5;
+            line-height: 1.7;
+        }
+
+        .python-cta {
+            text-align: center;
+        }
+
+        .python-cta p {
+            color: #b5c8d9;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 750px) {
+            .python-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .python-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .python-panel {
+                padding: 18px;
+            }
+
+            .python-hero {
+                padding: 30px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">G</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./progress.html">My Progress</a>
+            <a href="./about.html">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-small" id="themeToggle" type="button">Theme</button>
+            <button class="btn btn-small" id="soundToggle" type="button">Sound</button>
+        </div>
+    </div>
+</header>
+
+<main class="python-page">
+
+    <section class="python-hero">
+        <span class="python-tag">LEARN • PRACTICE • BUILD</span>
+        <h1>🐍 Python <span class="green">Lab</span></h1>
+        <p>
+            Start learning Python programming from zero.
+            Explore lessons, understand code and practice with examples.
+        </p>
+        <a href="./all-games.html" class="btn btn-secondary">← Back to All Games</a>
+    </section>
+
+    <section class="python-panel">
+        <h2>🚀 Start Learning Python</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Choose a topic and learn step by step. No previous programming
+            experience is required.
+        </p>
+
+        <div class="python-grid">
+
+            <a class="python-card" href="#basics">
+                <span class="emoji">🌱</span>
+                <h3>Python Basics</h3>
+                <p>Learn print, variables, comments and basic syntax.</p>
+            </a>
+
+            <a class="python-card" href="#data-types">
+                <span class="emoji">🔤</span>
+                <h3>Data Types</h3>
+                <p>Understand strings, integers, floats and booleans.</p>
+            </a>
+
+            <a class="python-card" href="#conditions">
+                <span class="emoji">🔀</span>
+                <h3>If / Else</h3>
+                <p>Make decisions in your Python programs.</p>
+            </a>
+
+            <a class="python-card" href="#loops">
+                <span class="emoji">🔁</span>
+                <h3>Loops</h3>
+                <p>Learn for loops, while loops and range.</p>
+            </a>
+
+            <a class="python-card" href="#functions">
+                <span class="emoji">⚙️</span>
+                <h3>Functions</h3>
+                <p>Create reusable blocks of Python code.</p>
+            </a>
+
+            <a class="python-card" href="#lists">
+                <span class="emoji">📦</span>
+                <h3>Lists & Tuples</h3>
+                <p>Store and manage collections of data.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="python-panel" id="basics">
+        <h2>1. Python Basics</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            The print() function displays information on the screen.
+        </p>
+
+        <div class="python-code">
+            <pre id="code1">print("Hello, World!")
+print("Welcome to Python Lab")</pre>
+            <button type="button" onclick="copyCode('code1', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel" id="data-types">
+        <h2>2. Variables & Data Types</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Variables store information that a program can use.
+        </p>
+
+        <div class="python-code">
+            <pre id="code2">name = "Raju"
+age = 18
+height = 5.7
+is_student = True
+
+print(name)
+print(age)
+print(height)
+print(is_student)</pre>
+            <button type="button" onclick="copyCode('code2', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel" id="conditions">
+        <h2>3. If / Else Conditions</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Conditions help a program choose what to do.
+        </p>
+
+        <div class="python-code">
+            <pre id="code3">marks = 75
+
+if marks >= 40:
+    print("Pass")
+else:
+    print("Try again")</pre>
+            <button type="button" onclick="copyCode('code3', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel" id="loops">
+        <h2>4. Python Loops</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Loops repeat instructions multiple times.
+        </p>
+
+        <div class="python-code">
+            <pre id="code4">for number in range(1, 6):
+    print(number)</pre>
+            <button type="button" onclick="copyCode('code4', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel" id="functions">
+        <h2>5. Functions</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Functions help organize code into reusable blocks.
+        </p>
+
+        <div class="python-code">
+            <pre id="code5">def greet(name):
+    print("Hello", name)
+
+greet("Python Learner")</pre>
+            <button type="button" onclick="copyCode('code5', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel" id="lists">
+        <h2>6. Lists & Tuples</h2>
+        <p style="color:#b5c8d9;line-height:1.7">
+            Lists and tuples store multiple values.
+        </p>
+
+        <div class="python-code">
+            <pre id="code6">fruits = ["Apple", "Mango", "Banana"]
+
+print(fruits[0])
+print(fruits[1])
+
+colors = ("Red", "Blue", "Green")
+print(colors)</pre>
+            <button type="button" onclick="copyCode('code6', this)">Copy Code</button>
+        </div>
+    </section>
+
+    <section class="python-panel">
+        <h2>🧠 Python Practice Topics</h2>
+
+        <div class="python-grid">
+            <div class="python-card">
+                <span class="emoji">🔢</span>
+                <h3>Number Programs</h3>
+                <p>Even/odd, prime, palindrome and factorial.</p>
+            </div>
+
+            <div class="python-card">
+                <span class="emoji">🔤</span>
+                <h3>String Projects</h3>
+                <p>Reverse strings, count characters and more.</p>
+            </div>
+
+            <div class="python-card">
+                <span class="emoji">📋</span>
+                <h3>List Projects</h3>
+                <p>Sorting, searching and list operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="python-panel">
+        <h2>💻 Where to Practice Python?</h2>
+
+        <div class="python-note">
+            You can copy the examples above and run them in a Python editor.
+            For example, use Pydroid 3 on Android or an online Python editor.
+        </div>
+
+        <div class="math-actions">
+            <a class="btn btn-primary" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener noreferrer">
+                Open Python Compiler ↗
+            </a>
+
+            <a class="btn btn-secondary" href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener noreferrer">
+                Python Beginner Guide ↗
+            </a>
+        </div>
+    </section>
+
+    <section class="python-panel python-cta">
+        <h2>Keep Learning. Keep Building.</h2>
+        <p>
+            Practice regularly, understand the logic and build your own
+            Python projects step by step.
+        </p>
+        <a href="./all-games.html" class="btn btn-primary">Explore All Games</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span>
+            Gameplay2. All Rights Reserved.
+        </p>
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="./all-games.html">All Games</a> |
+            <a href="./about.html">About</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+
+<script>
+function copyCode(id, button) {
+    const code = document.getElementById(id).textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(() => {
+            button.textContent = "Copied!";
+            setTimeout(() => {
+                button.textContent = "Copy Code";
+            }, 1500);
+        }).catch(() => {
+            fallbackCopy(code, button);
+        });
+    } else {
+        fallbackCopy(code, button);
+    }
+}
+
+function fallbackCopy(code, button) {
+    const textarea = document.createElement("textarea");
+    textarea.value = code;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    try {
+        document.execCommand("copy");
+        button.textContent = "Copied!";
+    } catch (error) {
+        button.textContent = "Copy failed";
+    }
+
+    document.body.removeChild(textarea);
+
+    setTimeout(() => {
+        button.textContent = "Copy Code";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
