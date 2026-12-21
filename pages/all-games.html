@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Explore all Gameplay2 games, typing challenges, computer practice, binary numbers and Python learning activities.">
+
+    <title>All Games | GAMEPLAY2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .page-hero {
+            padding: 65px 0 45px;
+            text-align: center;
+            background:
+                radial-gradient(circle at top, rgba(0,207,255,.13), transparent 60%),
+                var(--bg-color, #07111d);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        .page-hero p {
+            color: var(--muted-text, #a9b8c8);
+            line-height: 1.7;
+        }
+
+        .games-section {
+            padding: 35px 0 65px;
+        }
+
+        .games-category {
+            margin-bottom: 42px;
+        }
+
+        .games-category h2 {
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .game-item {
+            padding: 22px;
+            border: 1px solid var(--border-color, #26394b);
+            border-radius: 16px;
+            background: var(--card-bg, #101e2d);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .game-item:hover {
+            transform: translateY(-4px);
+            border-color: #00cfff;
+        }
+
+        .game-icon {
+            font-size: 34px;
+        }
+
+        .game-item h3 {
+            font-size: 19px;
+        }
+
+        .game-item p {
+            color: var(--muted-text, #a9b8c8);
+            font-size: 14px;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .game-item .btn {
+            align-self: flex-start;
+        }
+
+        .game-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #04121c;
+            background: #00cfff;
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero {
+                padding: 45px 0 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">&lt;/&gt;</span>
+            <span>GAMEPLAY<span class="green">2</span></span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            type="button"
+        >
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html" aria-current="page">All Games</a>
+            <a href="./typing.html">Typing</a>
+            <a href="./quiz.html">Quiz</a>
+            <a href="./progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-outline" id="themeToggle" type="button">
+                🌙 Dark
+            </button>
+
+            <button class="btn btn-outline" id="soundToggle" type="button">
+                🔊 Sound On
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+
+            <span class="game-tag">GAMEPLAY2 ACTIVITIES</span>
+
+            <h1>Explore All <span class="green">Games</span></h1>
+
+            <p>
+                Play games, improve your computer skills,
+                practise typing and learn programming.
+            </p>
+
+            <a href="../index.html" class="btn btn-outline back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </section>
+
+
+    <section class="games-section">
+        <div class="container">
+
+
+            <!-- TYPING -->
+
+            <div class="games-category">
+
+                <h2>⌨️ Typing Practice</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">⌨️</div>
+                        <span class="game-tag">12 MODES</span>
+                        <h3>Typing Master Pro</h3>
+                        <p>
+                            Practise A-Z, words, sentences, numbers,
+                            symbols, coding and typing speed.
+                        </p>
+                        <a href="./typing.html" class="btn btn-primary">
+                            Start Typing →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAMES -->
+
+            <div class="games-category">
+
+                <h2>🎮 Brain & Skill Games</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">🧠</div>
+                        <span class="game-tag">MEMORY</span>
+                        <h3>Memory Match</h3>
+                        <p>
+                            Match pairs of cards and improve
+                            your memory and concentration.
+                        </p>
+                        <a href="./memory.html" class="btn btn-primary">
+                            Play Game →
+                        </a>
+                    </article>
+
+                    <article class="game-item">
+                        <div class="game-icon">🔢</div>
+                        <span class="game-tag">MATH</span>
+                        <h3>Quick Math</h3>
+                        <p>
+                            Solve mathematical challenges and
+                            improve your calculation skills.
+                        </p>
+                        <a href="./math.html" class="btn btn-primary">
+                            Play Game →
+                        </a>
+                    </article>
+
+                    <article class="game-item">
+                        <div class="game-icon">⌨️</div>
+                        <span class="game-tag">COMPUTER</span>
+                        <h3>Shortcut Master</h3>
+                        <p>
+                            Learn useful computer keyboard
+                            shortcuts through challenges.
+                        </p>
+                        <a href="./shortcuts.html" class="btn btn-primary">
+                            Start Practice →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPUTER -->
+
+            <div class="games-category">
+
+                <h2>💻 Computer Skills</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">🖥️</div>
+                        <span class="game-tag">LEARNING</span>
+                        <h3>Computer Practice</h3>
+                        <p>
+                            Learn hardware, software, files,
+                            memory, keyboard and computer basics.
+                        </p>
+                        <a href="./computer.html" class="btn btn-primary">
+                            Start Learning →
+                        </a>
+                    </article>
+
+                    <article class="game-item">
+                        <div class="game-icon">01</div>
+                        <span class="game-tag">NUMBER SYSTEM</span>
+                        <h3>Binary & Number System</h3>
+                        <p>
+                            Practise binary, decimal, hexadecimal
+                            and number system conversions.
+                        </p>
+                        <a href="./binary.html" class="btn btn-primary">
+                            Start Practice →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRAMMING -->
+
+            <div class="games-category">
+
+                <h2>🐍 Programming Lab</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">🐍</div>
+                        <span class="game-tag">PYTHON</span>
+                        <h3>Python Lab</h3>
+                        <p>
+                            Learn Python through coding exercises,
+                            challenges and programming projects.
+                        </p>
+                        <a href="./python.html" class="btn btn-primary">
+                            Open Python Lab →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUIZ -->
+
+            <div class="games-category">
+
+                <h2>🏆 Quiz Challenges</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">🏆</div>
+                        <span class="game-tag">200 QUESTIONS PER SUBJECT</span>
+                        <h3>Quiz Center</h3>
+                        <p>
+                            Test your knowledge with different
+                            subjects and track your scores.
+                        </p>
+                        <a href="./quiz.html" class="btn btn-primary">
+                            Start Quiz →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXTERNAL GAMES -->
+
+            <div class="games-category">
+
+                <h2>🌐 External Learning Games</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">🌍</div>
+                        <span class="game-tag">EXTERNAL WEBSITE</span>
+                        <h3>Explore More Games</h3>
+                        <p>
+                            Discover additional coding, logic,
+                            typing and computer learning games.
+                        </p>
+                        <a href="./external-games.html" class="btn btn-primary">
+                            Explore Games →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="games-category">
+
+                <h2>📊 Your Learning</h2>
+
+                <div class="games-grid">
+
+                    <article class="game-item">
+                        <div class="game-icon">📈</div>
+                        <span class="game-tag">YOUR RECORDS</span>
+                        <h3>My Progress</h3>
+                        <p>
+                            Check your saved scores, completed
+                            activities and personal best records.
+                        </p>
+                        <a href="./progress.html" class="btn btn-primary">
+                            View Progress →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container">
+
+        <p>
+            © <span id="currentYear"></span> GAMEPLAY2.
+            Learn, Play and Improve.
+        </p>
+
+        <p>
+            <a href="./about.html">About</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+
+    </div>
+</footer>
+
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>
