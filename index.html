@@ -2,816 +2,1034 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>GAMEPLAY2 | Play Smart. Build Real Skills.</title>
+    <title>GAMEPLAY2 | G2 Play Smart. Build Real Skills.</title>
 
-  <meta name="description" content="Play typing games, computer practice, binary challenges and Python coding games with Gameplay2.">
-  <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Play games, improve typing speed, learn computer skills, practice binary numbers and explore Python with Gameplay2.">
 
-  <!-- PWA SETTINGS -->
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+    <meta name="theme-color" content="#07111d">
 
-  <!-- MAIN CSS -->
-  <link rel="stylesheet" href="./css/style.css">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- FONT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <script>
+        /* PWA SERVICE WORKER REGISTRATION */
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js", {
+                    scope: "./"
+                }).then(function (registration) {
+                    console.log("Gameplay2 Service Worker registered.");
+
+                    registration.update();
+                }).catch(function (error) {
+                    console.error("Service Worker error:", error);
+                });
+            });
+        }
+    </script>
 </head>
 
 <body>
 
-  <!-- ================= HEADER ================= -->
+    <!-- =================================
+         HEADER
+    ================================== -->
 
-  <header class="site-header">
-    <div class="container nav-container">
+    <header class="site-header">
 
-      <a href="#home" class="brand">
-        <span class="brand-icon">G<span>2</span></span>
-        <span class="brand-name">GAMEPLAY<span>2</span></span>
-      </a>
+        <div class="header-container">
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-        ☰
-      </button>
+            <a href="./index.html" class="brand">
+                <span class="brand-symbol">&lt;/&gt;</span>
+                <span class="brand-name">
+                    GAMEPLAY<span class="brand-highlight">2</span>
+                </span>
+            </a>
 
-      <nav class="main-nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#typing">Typing</a>
-        <a href="#computer">Computer</a>
-        <a href="#binary">Binary</a>
-        <a href="#python">Python Lab</a>
-        <a href="#learning">Learning Games</a>
-        <a href="#about">About</a>
-      </nav>
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        ◐
-      </button>
+            <nav class="main-nav" id="mainNav">
+
+                <a href="./index.html" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="./pages/all-games.html" class="nav-link">
+                    All Games
+                </a>
+
+                <a href="./pages/typing.html" class="nav-link">
+                    Typing Master Pro
+                </a>
+
+                <a href="./pages/computer.html" class="nav-link">
+                    Computer Practice
+                </a>
+
+                <a href="./pages/binary.html" class="nav-link">
+                    Binary Lab
+                </a>
+
+                <a href="./pages/python.html" class="nav-link">
+                    Python Lab
+                </a>
+
+                <a href="./pages/quiz.html" class="nav-link">
+                    Quiz Center
+                </a>
+
+                <a href="./pages/progress.html" class="nav-link">
+                    My Progress
+                </a>
+
+                <a href="./pages/about.html" class="nav-link">
+                    About
+                </a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Change theme"
+                    title="Change theme">
+                    <span id="themeIcon">☀</span>
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="soundToggle"
+                    type="button"
+                    aria-label="Toggle sound"
+                    title="Toggle sound">
+                    <span id="soundIcon">🔊</span>
+                </button>
+
+                <button
+                    class="install-button"
+                    id="installButton"
+                    type="button"
+                    hidden>
+                    <span>↓</span> Install App
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         MOBILE QUICK MENU
+    ================================== -->
+
+    <div class="mobile-quick-menu">
+
+        <a href="./pages/all-games.html">Games</a>
+
+        <a href="./pages/typing.html">Typing</a>
+
+        <a href="./pages/quiz.html">Quiz</a>
+
+        <a href="./pages/python.html">Python</a>
+
+        <a href="./pages/progress.html">Progress</a>
 
     </div>
-  </header>
 
 
-  <main>
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
 
-    <!-- ================= HOME HERO ================= -->
+    <main>
 
-    <section class="hero-section" id="home">
-      <div class="container hero-container">
+        <!-- HERO SECTION -->
 
-        <div class="hero-content">
+        <section class="hero-section">
 
-          <div class="hero-badge">
-            <span class="status-dot"></span>
-            LEARN • PLAY • IMPROVE
-          </div>
+            <div class="hero-content">
 
-          <h1>
-            Play smart.<br>
-            Build <span>real skills.</span>
-          </h1>
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    YOUR LEARNING & GAMING PLATFORM
+                </div>
 
-          <p>
-            Improve your typing, computer knowledge, number systems
-            and coding skills through fun interactive games.
-          </p>
+                <h1>
+                    Play smart.<br>
+                    <span class="gradient-text">
+                        Build real skills.
+                    </span>
+                </h1>
 
-          <div class="hero-buttons">
-            <a href="#games" class="btn btn-primary">
-              Explore Games →
-            </a>
+                <p class="hero-description">
+                    Improve your typing, challenge your brain,
+                    learn computer skills and explore coding
+                    through interactive games and practice.
+                </p>
 
-            <a href="#python" class="btn btn-outline">
-              Start Coding
-            </a>
-          </div>
+                <div class="hero-buttons">
 
-          <div class="hero-stats">
-            <div>
-              <strong>G2</strong>
-              <span>Game Platform</span>
+                    <a href="./pages/all-games.html"
+                       class="btn btn-primary">
+                        Explore Games
+                        <span>→</span>
+                    </a>
+
+                    <a href="./pages/typing.html"
+                       class="btn btn-outline">
+                        Start Typing
+                    </a>
+
+                </div>
+
+                <div class="hero-features">
+
+                    <span>✓ Free to Play</span>
+
+                    <span>✓ No Login Required</span>
+
+                    <span>✓ Offline Friendly</span>
+
+                </div>
+
             </div>
 
-            <div>
-              <strong>Free</strong>
-              <span>Learning Access</span>
+
+            <div class="hero-visual">
+
+                <div class="hero-glow"></div>
+
+                <div class="hero-main-card">
+
+                    <div class="hero-card-top">
+                        <span class="hero-card-label">
+                            GAMEPLAY2
+                        </span>
+
+                        <span class="hero-card-live">
+                            ● READY TO PLAY
+                        </span>
+                    </div>
+
+                    <div class="hero-code">
+                        <span class="code-blue">&lt;</span>
+                        <span class="code-white">PLAY</span>
+                        <span class="code-blue">/&gt;</span>
+                    </div>
+
+                    <div class="hero-card-message">
+                        Learn. Practice. Improve.
+                    </div>
+
+                    <div class="hero-card-bottom">
+
+                        <div>
+                            <span class="mini-icon">⌨</span>
+                            <span>Typing</span>
+                        </div>
+
+                        <div>
+                            <span class="mini-icon">◈</span>
+                            <span>Games</span>
+                        </div>
+
+                        <div>
+                            <span class="mini-icon">⚡</span>
+                            <span>Skills</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div>
-              <strong>Anytime</strong>
-              <span>Practice</span>
-            </div>
-          </div>
+        </section>
 
-        </div>
 
-        <div class="hero-visual">
-          <div class="code-window">
+        <!-- STATUS SECTION -->
 
-            <div class="window-header">
-              <div class="window-dots">
-                <i></i><i></i><i></i>
-              </div>
-              <span>gameplay2.exe</span>
-            </div>
+        <section class="status-section">
 
-            <div class="code-content">
-              <p><span class="code-purple">const</span> player = {</p>
-              <p class="code-indent">name: <span class="code-green">"Player"</span>,</p>
-              <p class="code-indent">skills: [</p>
-              <p class="code-indent code-indent-2">"Typing",</p>
-              <p class="code-indent code-indent-2">"Computer",</p>
-              <p class="code-indent code-indent-2">"Python"</p>
-              <p class="code-indent">],</p>
-              <p class="code-indent">level: <span class="code-orange">1</span></p>
-              <p>};</p>
-              <br>
-              <p><span class="code-purple">function</span> <span class="code-blue">levelUp</span>() {</p>
-              <p class="code-indent">player.level++;</p>
-              <p>}</p>
-              <br>
-              <p class="code-green">// Your journey starts here!</p>
-              <p class="code-cursor">_</p>
+            <div class="status-card">
+
+                <div class="status-icon">📱</div>
+
+                <div class="status-info">
+                    <h3>Install Gameplay2</h3>
+                    <p>Use Gameplay2 like an app on your device.</p>
+                </div>
+
+                <button
+                    class="btn btn-small btn-primary"
+                    id="installButtonMain"
+                    type="button">
+                    Install
+                </button>
+
             </div>
 
-            <div class="window-footer">
-              <span>● READY TO PLAY</span>
-              <span>G2 SYSTEM</span>
+
+            <div class="status-card">
+
+                <div class="status-icon">🌐</div>
+
+                <div class="status-info">
+                    <h3 id="connectionTitle">Checking Connection...</h3>
+                    <p id="connectionMessage">
+                        Checking internet connection.
+                    </p>
+                </div>
+
+                <span
+                    class="connection-indicator"
+                    id="connectionIndicator">
+                    ●
+                </span>
+
             </div>
 
-          </div>
-        </div>
-
-      </div>
-    </section>
+        </section>
 
 
-    <!-- ================= ORIGINAL GAMES ================= -->
+        <!-- FEATURED GAMES -->
 
-    <section class="section games-section" id="games">
-      <div class="container">
+        <section class="content-section">
 
-        <div class="section-heading">
-          <span class="section-label">PLAY & PRACTICE</span>
-          <h2>Explore <span>Games</span></h2>
-          <p>Start with these games and improve your skills step by step.</p>
-        </div>
+            <div class="section-heading">
 
-        <div class="game-grid">
+                <div>
+                    <span class="section-label">
+                        PLAY & IMPROVE
+                    </span>
 
-          <article class="game-card">
-            <div class="game-icon">⌨️</div>
-            <span class="game-tag">TYPING</span>
-            <h3>Typing Sprint</h3>
-            <p>Test your typing speed and accuracy with fun challenges.</p>
-            <button class="btn btn-card" data-game="typing-sprint">
-              Play Now →
-            </button>
-          </article>
+                    <h2>Featured Games</h2>
 
-          <article class="game-card">
-            <div class="game-icon">🧠</div>
-            <span class="game-tag">MEMORY</span>
-            <h3>Memory Match</h3>
-            <p>Train your memory by matching pairs of hidden cards.</p>
-            <button class="btn btn-card" data-game="memory-match">
-              Play Now →
-            </button>
-          </article>
+                    <p>
+                        Have fun while improving your skills.
+                    </p>
+                </div>
 
-          <article class="game-card">
-            <div class="game-icon">💻</div>
-            <span class="game-tag">COMPUTER</span>
-            <h3>Shortcut Master</h3>
-            <p>Learn useful keyboard shortcuts and computer skills.</p>
-            <button class="btn btn-card" data-game="shortcut-master">
-              Play Now →
-            </button>
-          </article>
+                <a href="./pages/all-games.html"
+                   class="text-link">
+                    View All Games →
+                </a>
 
-          <article class="game-card">
-            <div class="game-icon">➗</div>
-            <span class="game-tag">MATH</span>
-            <h3>Quick Math</h3>
-            <p>Improve your calculation skills with quick questions.</p>
-            <button class="btn btn-card" data-game="quick-math">
-              Play Now →
-            </button>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= TYPING MASTER ================= -->
-
-    <section class="section typing-section" id="typing">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">KEYBOARD TRAINING</span>
-          <h2>Typing <span>Master</span></h2>
-          <p>Start from letters and gradually practise words, sentences and code.</p>
-        </div>
-
-        <div class="practice-grid">
-
-          <article class="practice-card">
-            <div class="practice-icon">🔤</div>
-            <h3>ABCD & A–Z</h3>
-            <p>Practise English letters one by one.</p>
-            <button class="btn btn-card" data-game="typing-letters">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔠</div>
-            <h3>Uppercase & Lowercase</h3>
-            <p>Learn capital and small letter typing.</p>
-            <button class="btn btn-card" data-game="typing-case">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">📝</div>
-            <h3>Word Typing</h3>
-            <p>Practise common English words.</p>
-            <button class="btn btn-card" data-game="typing-words">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">📄</div>
-            <h3>Sentence Typing</h3>
-            <p>Improve your sentence typing accuracy.</p>
-            <button class="btn btn-card" data-game="typing-sentences">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔢</div>
-            <h3>Number Typing</h3>
-            <p>Practise numbers and numeric keys.</p>
-            <button class="btn btn-card" data-game="typing-numbers">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔣</div>
-            <h3>Symbol Typing</h3>
-            <p>Learn to type common keyboard symbols.</p>
-            <button class="btn btn-card" data-game="typing-symbols">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">⚡</div>
-            <h3>Speed Challenge</h3>
-            <p>Test your typing speed against the clock.</p>
-            <button class="btn btn-card" data-game="typing-speed">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🎯</div>
-            <h3>Accuracy Challenge</h3>
-            <p>Focus on correct typing and fewer mistakes.</p>
-            <button class="btn btn-card" data-game="typing-accuracy">Start Practice →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">👨‍💻</div>
-            <h3>Code Typing</h3>
-            <p>Practise typing HTML, CSS and Python code.</p>
-            <button class="btn btn-card" data-game="typing-code">Start Practice →</button>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= COMPUTER PRACTICE ================= -->
-
-    <section class="section computer-section" id="computer">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">DIGITAL SKILLS</span>
-          <h2>Computer <span>Practice</span></h2>
-          <p>Learn important computer concepts through interactive activities.</p>
-        </div>
-
-        <div class="practice-grid">
-
-          <article class="practice-card">
-            <div class="practice-icon">⌨️</div>
-            <h3>Keyboard Shortcuts</h3>
-            <p>Learn useful keyboard shortcuts.</p>
-            <button class="btn btn-card" data-game="computer-shortcuts">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🖱️</div>
-            <h3>Mouse Practice</h3>
-            <p>Learn basic mouse operations.</p>
-            <button class="btn btn-card" data-game="mouse-practice">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🖥️</div>
-            <h3>Hardware Quiz</h3>
-            <p>Explore computer hardware components.</p>
-            <button class="btn btn-card" data-game="hardware-quiz">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">📁</div>
-            <h3>Files & Folders</h3>
-            <p>Understand files, folders and extensions.</p>
-            <button class="btn btn-card" data-game="files-practice">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🧩</div>
-            <h3>Software Quiz</h3>
-            <p>Learn about operating systems and software.</p>
-            <button class="btn btn-card" data-game="software-quiz">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🧠</div>
-            <h3>Computer Memory</h3>
-            <p>Practise RAM, ROM and storage concepts.</p>
-            <button class="btn btn-card" data-game="memory-quiz">Start →</button>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NUMBER SYSTEMS ================= -->
-
-    <section class="section binary-section" id="binary">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">NUMBER SYSTEM CHALLENGES</span>
-          <h2>Binary & <span>Number Systems</span></h2>
-          <p>Explore how computers represent numbers and information.</p>
-        </div>
-
-        <div class="practice-grid">
-
-          <article class="practice-card">
-            <div class="practice-icon">0️⃣1️⃣</div>
-            <h3>Binary Basics</h3>
-            <p>Learn the basics of 0 and 1.</p>
-            <button class="btn btn-card" data-game="binary-basics">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔄</div>
-            <h3>Binary to Decimal</h3>
-            <p>Convert binary numbers into decimal.</p>
-            <button class="btn btn-card" data-game="binary-decimal">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔢</div>
-            <h3>Decimal to Binary</h3>
-            <p>Convert decimal numbers into binary.</p>
-            <button class="btn btn-card" data-game="decimal-binary">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🔟</div>
-            <h3>Binary to Hex</h3>
-            <p>Practise binary and hexadecimal conversions.</p>
-            <button class="btn btn-card" data-game="binary-hex">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">➕</div>
-            <h3>Binary Addition</h3>
-            <p>Solve basic binary addition challenges.</p>
-            <button class="btn btn-card" data-game="binary-addition">Start →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🎮</div>
-            <h3>Number System Quiz</h3>
-            <p>Test your knowledge of number systems.</p>
-            <button class="btn btn-card" data-game="number-system-quiz">Start →</button>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= PYTHON LAB ================= -->
-
-    <section class="section python-section" id="python">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">CODING PLAYGROUND</span>
-          <h2>Python <span>Lab</span></h2>
-          <p>Write Python code, practise examples and explore programming challenges.</p>
-        </div>
-
-        <div class="python-lab">
-
-          <div class="python-lab-header">
-            <div>
-              <span class="python-dot"></span>
-              <strong>Python Code Editor</strong>
-            </div>
-            <span class="python-version">PYTHON 3</span>
-          </div>
-
-          <div class="editor-area">
-            <label for="pythonCode">Write your Python code:</label>
-
-            <textarea
-              id="pythonCode"
-              spellcheck="false"
-              autocapitalize="off"
-              autocomplete="off"
-              autocorrect="off"
-              placeholder="print('Hello, Gameplay2!')"
-            >print("Hello, Gameplay2!")
-print("Welcome to Python Lab!")</textarea>
-          </div>
-
-          <div class="editor-actions">
-            <button class="btn btn-primary" id="runPython">
-              ▶ Run Code
-            </button>
-
-            <button class="btn btn-outline" id="clearPython">
-              Clear
-            </button>
-          </div>
-
-          <div class="output-panel">
-            <div class="output-header">
-              <span>OUTPUT CONSOLE</span>
-              <span class="output-status" id="pythonStatus">READY</span>
             </div>
 
-            <pre id="pythonOutput">Your program output will appear here...</pre>
-          </div>
 
-          <p class="editor-note">
-            Python execution requires the Python runtime to load. An internet connection
-            may be needed the first time.
-          </p>
+            <div class="games-grid">
 
-        </div>
+                <!-- TYPING -->
 
+                <a href="./pages/typing.html"
+                   class="game-card typing-card">
 
-        <div class="section-heading subsection-heading">
-          <h2>Python <span>Challenges</span></h2>
-          <p>Choose a topic and practise programming.</p>
-        </div>
+                    <div class="game-card-image typing-art">
+                        <span class="game-emoji">⌨️</span>
+                        <span class="game-level">SKILL GAME</span>
+                    </div>
 
-        <div class="practice-grid">
+                    <div class="game-card-content">
 
-          <article class="practice-card">
-            <div class="practice-icon">🔰</div>
-            <h3>Python Basics</h3>
-            <p>Print, variables and data types.</p>
-            <button class="btn btn-card" data-game="python-basics">Practise →</button>
-          </article>
+                        <h3>Typing Master Pro</h3>
 
-          <article class="practice-card">
-            <div class="practice-icon">🔀</div>
-            <h3>If & Else</h3>
-            <p>Practise conditions and decisions.</p>
-            <button class="btn btn-card" data-game="python-conditions">Practise →</button>
-          </article>
+                        <p>
+                            Practice letters, words, sentences,
+                            coding and improve your typing skills.
+                        </p>
 
-          <article class="practice-card">
-            <div class="practice-icon">🔁</div>
-            <h3>Loops</h3>
-            <p>Learn for loops and while loops.</p>
-            <button class="btn btn-card" data-game="python-loops">Practise →</button>
-          </article>
+                        <div class="game-card-footer">
+                            <span>Typing Practice</span>
+                            <span class="play-arrow">→</span>
+                        </div>
 
-          <article class="practice-card">
-            <div class="practice-icon">🔢</div>
-            <h3>Number Programs</h3>
-            <p>Explore prime, palindrome and other number problems.</p>
-            <button class="btn btn-card" data-game="python-numbers">Practise →</button>
-          </article>
+                    </div>
 
-          <article class="practice-card">
-            <div class="practice-icon">🔤</div>
-            <h3>String Projects</h3>
-            <p>Practise strings and text operations.</p>
-            <button class="btn btn-card" data-game="python-strings">Practise →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">📚</div>
-            <h3>Lists & Tuples</h3>
-            <p>Learn Python collections.</p>
-            <button class="btn btn-card" data-game="python-lists">Practise →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🎯</div>
-            <h3>Python Quiz</h3>
-            <p>Test your Python knowledge.</p>
-            <button class="btn btn-card" data-game="python-quiz">Play →</button>
-          </article>
-
-          <article class="practice-card">
-            <div class="practice-icon">🏆</div>
-            <h3>Python Challenges</h3>
-            <p>Solve beginner coding problems.</p>
-            <button class="btn btn-card" data-game="python-challenges">Play →</button>
-          </article>
-
-        </div>
-      </div>
-    </section>
+                </a>
 
 
-    <!-- ================= EXTERNAL LEARNING GAMES ================= -->
+                <!-- MEMORY -->
 
-    <section class="section learning-section" id="learning">
-      <div class="container">
+                <a href="./pages/memory.html"
+                   class="game-card">
 
-        <div class="section-heading">
-          <span class="section-label">EXPLORE MORE</span>
-          <h2>External <span>Learning Games</span></h2>
-          <p>Discover other websites and platforms for learning coding and computer skills.</p>
-        </div>
+                    <div class="game-card-image memory-art">
+                        <span class="game-emoji">🧠</span>
+                        <span class="game-level">BRAIN GAME</span>
+                    </div>
 
-        <div class="external-notice">
-          <strong>ⓘ External websites</strong>
-          <p>These links open third-party websites. They are separate from the built-in Gameplay2 games.</p>
-        </div>
+                    <div class="game-card-content">
 
-        <div class="external-grid">
+                        <h3>Memory Match</h3>
 
-          <article class="external-card">
-            <h3>Code.org</h3>
-            <p>Learn computer science through interactive activities.</p>
-            <a href="https://code.org/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
+                        <p>
+                            Match the hidden cards and
+                            challenge your memory.
+                        </p>
 
-          <article class="external-card">
-            <h3>Blockly Games</h3>
-            <p>Learn programming logic using visual puzzles.</p>
-            <a href="https://blockly.games/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
+                        <div class="game-card-footer">
+                            <span>Memory Challenge</span>
+                            <span class="play-arrow">→</span>
+                        </div>
 
-          <article class="external-card">
-            <h3>Lightbot</h3>
-            <p>Explore programming concepts through puzzles.</p>
-            <a href="https://lightbot.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
+                    </div>
 
-          <article class="external-card">
-            <h3>Flexbox Froggy</h3>
-            <p>Learn CSS Flexbox with a fun frog game.</p>
-            <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Grid Garden</h3>
-            <p>Practise CSS Grid through interactive levels.</p>
-            <a href="https://cssgridgarden.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>CSS Diner</h3>
-            <p>Learn CSS selectors by solving challenges.</p>
-            <a href="https://flukeout.github.io/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Learn Git Branching</h3>
-            <p>Understand Git through visual challenges.</p>
-            <a href="https://learngitbranching.js.org/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>SQL Murder Mystery</h3>
-            <p>Learn SQL by investigating a fictional mystery.</p>
-            <a href="https://mystery.knightlab.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Vim Adventures</h3>
-            <p>Practise Vim editor commands in a game.</p>
-            <a href="https://vim-adventures.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>CodinGame</h3>
-            <p>Solve programming challenges and puzzles.</p>
-            <a href="https://www.codingame.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>CheckiO</h3>
-            <p>Practise Python and JavaScript coding challenges.</p>
-            <a href="https://checkio.org/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>CodeCombat</h3>
-            <p>Learn coding through game-based challenges.</p>
-            <a href="https://codecombat.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Exercism</h3>
-            <p>Practise programming with coding exercises.</p>
-            <a href="https://exercism.org/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Codewars</h3>
-            <p>Improve programming skills with coding problems.</p>
-            <a href="https://www.codewars.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Typing.com</h3>
-            <p>Learn typing and practise keyboard skills.</p>
-            <a href="https://www.typing.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Ratatype</h3>
-            <p>Improve typing speed and accuracy.</p>
-            <a href="https://www.ratatype.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>The Typing Cat</h3>
-            <p>Practise typing with interactive lessons.</p>
-            <a href="https://thetypingcat.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>TypingMaster</h3>
-            <p>Explore typing lessons and practice activities.</p>
-            <a href="https://www.typingmaster.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Binary Fun</h3>
-            <p>Explore binary number learning activities.</p>
-            <a href="https://binaryfun.net/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="external-card">
-            <h3>Cisco Binary Game</h3>
-            <p>Practise binary number concepts.</p>
-            <a href="https://learningnetwork.cisco.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
+                </a>
 
 
-    <!-- ================= ABOUT ================= -->
+                <!-- MATH -->
 
-    <section class="section about-section" id="about">
-      <div class="container">
+                <a href="./pages/math.html"
+                   class="game-card">
 
-        <div class="section-heading">
-          <span class="section-label">ABOUT THE PLATFORM</span>
-          <h2>About <span>Gameplay2</span></h2>
-          <p>A place to learn, practise and build useful digital skills.</p>
-        </div>
+                    <div class="game-card-image math-art">
+                        <span class="game-emoji">➗</span>
+                        <span class="game-level">BRAIN GAME</span>
+                    </div>
 
-        <div class="about-content">
+                    <div class="game-card-content">
 
-          <div class="about-photo">
-            <img
-              src="./assets/images/profile.jpg"
-              alt="Gameplay2 creator profile"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            >
-            <div class="profile-placeholder">
-              <span>G2</span>
+                        <h3>Quick Math</h3>
+
+                        <p>
+                            Solve mathematical challenges
+                            and improve your calculation skills.
+                        </p>
+
+                        <div class="game-card-footer">
+                            <span>Math Challenge</span>
+                            <span class="play-arrow">→</span>
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- SHORTCUT -->
+
+                <a href="./pages/shortcuts.html"
+                   class="game-card">
+
+                    <div class="game-card-image shortcut-art">
+                        <span class="game-emoji">⚡</span>
+                        <span class="game-level">COMPUTER GAME</span>
+                    </div>
+
+                    <div class="game-card-content">
+
+                        <h3>Shortcut Master</h3>
+
+                        <p>
+                            Learn useful keyboard shortcuts
+                            through interactive challenges.
+                        </p>
+
+                        <div class="game-card-footer">
+                            <span>Keyboard Skills</span>
+                            <span class="play-arrow">→</span>
+                        </div>
+
+                    </div>
+
+                </a>
+
             </div>
-          </div>
 
-          <div class="about-text">
-            <h3>Welcome to GAMEPLAY2</h3>
+        </section>
+
+
+        <!-- LEARNING SECTION -->
+
+        <section class="content-section learning-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        LEARN SOMETHING NEW
+                    </span>
+
+                    <h2>Practice & Learning</h2>
+
+                    <p>
+                        Build useful digital skills step by step.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="learning-grid">
+
+                <a href="./pages/computer.html"
+                   class="learning-card">
+
+                    <div class="learning-icon">💻</div>
+
+                    <h3>Computer Practice</h3>
+
+                    <p>
+                        Keyboard, mouse, hardware,
+                        software and file management.
+                    </p>
+
+                    <span class="learning-link">
+                        Start Practice →
+                    </span>
+
+                </a>
+
+
+                <a href="./pages/binary.html"
+                   class="learning-card">
+
+                    <div class="learning-icon">0101</div>
+
+                    <h3>Binary & Number System</h3>
+
+                    <p>
+                        Learn Binary, Decimal, Octal,
+                        Hexadecimal and conversions.
+                    </p>
+
+                    <span class="learning-link">
+                        Start Learning →
+                    </span>
+
+                </a>
+
+
+                <a href="./pages/python.html"
+                   class="learning-card">
+
+                    <div class="learning-icon">🐍</div>
+
+                    <h3>Python Lab</h3>
+
+                    <p>
+                        Write Python code, run programs,
+                        learn examples and solve challenges.
+                    </p>
+
+                    <span class="learning-link">
+                        Open Python Lab →
+                    </span>
+
+                </a>
+
+
+                <a href="./pages/quiz.html"
+                   class="learning-card">
+
+                    <div class="learning-icon">❓</div>
+
+                    <h3>Quiz Center</h3>
+
+                    <p>
+                        Test your knowledge with
+                        topic-based questions and challenges.
+                    </p>
+
+                    <span class="learning-link">
+                        Start Quiz →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- TYPING FEATURE -->
+
+        <section class="typing-promo-section">
+
+            <div class="typing-promo-content">
+
+                <span class="section-label">
+                    IMPROVE YOUR TYPING
+                </span>
+
+                <h2>
+                    Your keyboard.<br>
+                    Your speed. Your progress.
+                </h2>
+
+                <p>
+                    Practice A–Z letters, words, sentences,
+                    paragraphs, numbers, symbols and coding.
+                    Track your WPM and accuracy.
+                </p>
+
+                <a href="./pages/typing.html"
+                   class="btn btn-primary">
+                    Start Typing Practice →
+                </a>
+
+            </div>
+
+            <div class="typing-promo-visual">
+
+                <div class="keyboard-preview">
+
+                    <div class="keyboard-row">
+                        <span>Q</span><span>W</span><span>E</span>
+                        <span>R</span><span>T</span><span>Y</span>
+                    </div>
+
+                    <div class="keyboard-row">
+                        <span>A</span><span>S</span><span>D</span>
+                        <span>F</span><span>G</span><span>H</span>
+                    </div>
+
+                    <div class="keyboard-row">
+                        <span>Z</span><span>X</span><span>C</span>
+                        <span>V</span><span>B</span><span>N</span>
+                    </div>
+
+                    <div class="keyboard-space">
+                        SPACE
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS SECTION -->
+
+        <section class="content-section">
+
+            <div class="progress-promo">
+
+                <div class="progress-promo-content">
+
+                    <span class="section-label">
+                        YOUR JOURNEY
+                    </span>
+
+                    <h2>Track Your Progress</h2>
+
+                    <p>
+                        Keep track of your scores,
+                        typing results, completed levels
+                        and learning activities on your device.
+                    </p>
+
+                    <a href="./pages/progress.html"
+                       class="btn btn-primary">
+                        View My Progress →
+                    </a>
+
+                </div>
+
+                <div class="progress-promo-icon">
+                    📊
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXTERNAL GAMES -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        EXPLORE MORE
+                    </span>
+
+                    <h2>External Learning Games</h2>
+
+                    <p>
+                        Explore additional learning platforms
+                        outside Gameplay2.
+                    </p>
+                </div>
+
+                <a href="./pages/external-games.html"
+                   class="text-link">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="external-preview-grid">
+
+                <a href="https://code.org/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="external-card">
+
+                    <span>🧩</span>
+                    <h3>Code.org</h3>
+                    <p>Learn programming basics.</p>
+
+                    <small>External Website ↗</small>
+
+                </a>
+
+
+                <a href="https://flexboxfroggy.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="external-card">
+
+                    <span>🐸</span>
+                    <h3>Flexbox Froggy</h3>
+                    <p>Practice CSS Flexbox.</p>
+
+                    <small>External Website ↗</small>
+
+                </a>
+
+
+                <a href="https://www.typing.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="external-card">
+
+                    <span>⌨️</span>
+                    <h3>Typing.com</h3>
+                    <p>Explore typing activities.</p>
+
+                    <small>External Website ↗</small>
+
+                </a>
+
+
+                <a href="https://www.codingame.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="external-card">
+
+                    <span>🎮</span>
+                    <h3>CodinGame</h3>
+                    <p>Practice coding challenges.</p>
+
+                    <small>External Website ↗</small>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT PREVIEW -->
+
+        <section class="about-preview-section">
+
+            <div class="about-preview-content">
+
+                <span class="section-label">
+                    ABOUT GAMEPLAY2
+                </span>
+
+                <h2>Learn, Play and Level Up.</h2>
+
+                <p>
+                    Gameplay2 is a learning and gaming
+                    platform designed to make skill
+                    development more interactive and fun.
+                </p>
+
+                <a href="./pages/about.html"
+                   class="btn btn-outline">
+                    Learn More →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="./index.html" class="brand">
+                    <span class="brand-symbol">&lt;/&gt;</span>
+                    <span class="brand-name">
+                        GAMEPLAY<span class="brand-highlight">2</span>
+                    </span>
+                </a>
+
+                <p>
+                    Play smart. Build real skills.
+                    Learn through games and practice.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="./pages/all-games.html">All Games</a>
+                <a href="./pages/typing.html">Typing Master Pro</a>
+                <a href="./pages/quiz.html">Quiz Center</a>
+                <a href="./pages/python.html">Python Lab</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Learning</h3>
+
+                <a href="./pages/computer.html">Computer Practice</a>
+                <a href="./pages/binary.html">Binary Lab</a>
+                <a href="./pages/external-games.html">External Games</a>
+                <a href="./pages/progress.html">My Progress</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Information</h3>
+
+                <a href="./pages/about.html">About Us</a>
+                <a href="./pages/contact.html">Contact</a>
+                <a href="https://coder-raju-in.github.io/coder-raju/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    CODER RAJU.in ↗
+                </a>
+
+                <a href="https://www.instagram.com/coder_raju.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
 
             <p>
-              Gameplay2 is a learning and practice platform designed to make
-              typing, computer skills, number systems and programming more
-              enjoyable.
+                © <span id="currentYear"></span>
+                GAMEPLAY2. All rights reserved.
             </p>
 
             <p>
-              The goal is simple: learn something new, practise regularly
-              and improve your skills through interactive activities.
+                Made for learning and fun.
             </p>
 
-            <div class="about-links">
-              <a href="https://coder-raju-in.github.io/coder-raju/" target="_blank" rel="noopener noreferrer">
-                CODER RAJU.in ↗
-              </a>
-
-              <a href="https://www.instagram.com/coder_raju.in/" target="_blank" rel="noopener noreferrer">
-                Instagram ↗
-              </a>
-            </div>
-          </div>
-
         </div>
-      </div>
-    </section>
 
-  </main>
+    </footer>
 
 
-  <!-- ================= GAME MODAL ================= -->
+    <!-- =================================
+         PWA INSTALL HANDLER
+    ================================== -->
 
-  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <script>
+        let deferredInstallPrompt = null;
 
-    <div class="game-modal-content">
+        const installButton =
+            document.getElementById("installButton");
 
-      <div class="game-modal-header">
-        <button class="modal-back" id="closeGame" type="button">
-          ← Back
-        </button>
-
-        <h2 id="gameTitle">Game</h2>
-
-        <button class="modal-close" id="modalClose" type="button" aria-label="Close game">
-          ✕
-        </button>
-      </div>
-
-      <div class="game-modal-body" id="gameArea">
-        <p>Select a game to begin.</p>
-      </div>
-
-    </div>
-
-  </div>
+        const installButtonMain =
+            document.getElementById("installButtonMain");
 
 
-  <!-- ================= FOOTER ================= -->
+        function showInstallButtons() {
 
-  <footer class="site-footer">
-    <div class="container footer-content">
+            if (deferredInstallPrompt) {
 
-      <a href="#home" class="footer-brand">
-        G<span>2</span> GAMEPLAY2
-      </a>
+                installButton.hidden = false;
+                installButtonMain.hidden = false;
 
-      <p>Play smart. Build real skills.</p>
+            }
 
-      <div class="footer-links">
-        <a href="#games">Games</a>
-        <a href="#python">Python Lab</a>
-        <a href="#about">About</a>
-        <a href="https://coder-raju-in.github.io/coder-raju/" target="_blank" rel="noopener noreferrer">
-          CODER RAJU.in
-        </a>
-      </div>
-
-      <p class="copyright">
-        © <span id="currentYear">2026</span> GAMEPLAY2. All rights reserved.
-      </p>
-
-    </div>
-  </footer>
+        }
 
 
-  <!-- MAIN JAVASCRIPT -->
-  <script src="./js/app.js" defer></script>
+        window.addEventListener(
+            "beforeinstallprompt",
+            function (event) {
+
+                event.preventDefault();
+
+                deferredInstallPrompt = event;
+
+                showInstallButtons();
+
+            }
+        );
 
 
-  <!-- PWA SERVICE WORKER -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", {
-          scope: "./"
-        }).catch(error => {
-          console.error("PWA registration failed:", error);
-        });
-      });
-    }
-  </script>
+        async function installGameplay2() {
+
+            if (!deferredInstallPrompt) {
+
+                alert(
+                    "Install option is not available right now. " +
+                    "Open the browser menu and check for Install App or Add to Home screen."
+                );
+
+                return;
+
+            }
+
+            deferredInstallPrompt.prompt();
+
+            const result =
+                await deferredInstallPrompt.userChoice;
+
+            console.log(
+                "Install result:",
+                result.outcome
+            );
+
+            deferredInstallPrompt = null;
+
+            installButton.hidden = true;
+            installButtonMain.hidden = true;
+
+        }
+
+
+        installButton.addEventListener(
+            "click",
+            installGameplay2
+        );
+
+
+        installButtonMain.addEventListener(
+            "click",
+            installGameplay2
+        );
+
+
+        window.addEventListener(
+            "appinstalled",
+            function () {
+
+                installButton.hidden = true;
+                installButtonMain.hidden = true;
+
+                console.log("Gameplay2 installed.");
+
+            }
+        );
+
+
+        /* CONNECTION STATUS */
+
+        function updateConnectionStatus() {
+
+            const title =
+                document.getElementById("connectionTitle");
+
+            const message =
+                document.getElementById("connectionMessage");
+
+            const indicator =
+                document.getElementById("connectionIndicator");
+
+
+            if (navigator.onLine) {
+
+                title.textContent = "Internet Connected";
+
+                message.textContent =
+                    "You are currently online.";
+
+                indicator.textContent = "●";
+
+                indicator.classList.remove("offline");
+
+            } else {
+
+                title.textContent = "Offline Mode";
+
+                message.textContent =
+                    "Internet unavailable. Cached features can still work.";
+
+                indicator.textContent = "●";
+
+                indicator.classList.add("offline");
+
+            }
+
+        }
+
+
+        window.addEventListener(
+            "online",
+            updateConnectionStatus
+        );
+
+
+        window.addEventListener(
+            "offline",
+            updateConnectionStatus
+        );
+
+
+        updateConnectionStatus();
+
+
+        /* FOOTER YEAR */
+
+        document.getElementById("currentYear")
+            .textContent = new Date().getFullYear();
+
+    </script>
+
+
+    <script src="./js/app.js"></script>
 
 </body>
 </html>
