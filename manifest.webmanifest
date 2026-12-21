@@ -1,10 +1,28 @@
+
 {
-  "name": "Gameplay2 Computer Practice Studio",
+  "id": "/gameplay2/",
+  "name": "Gameplay2 - Play, Practice, Level Up",
   "short_name": "Gameplay2",
-  "start_url": "./",
+  "description": "Typing, computer skills, binary numbers and Python practice games.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#07111d",
   "theme_color": "#07111d",
-  "description": "Typing, computer skills and Python practice."
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
