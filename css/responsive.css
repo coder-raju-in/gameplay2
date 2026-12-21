@@ -1,0 +1,347 @@
+
+/* =========================================
+   GAMEPLAY2 - RESPONSIVE DESIGN
+   Mobile | Tablet | Desktop
+========================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .container {
+        width: min(100% - 36px, 1100px);
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .games-grid,
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .site-header {
+        padding: 10px 0;
+    }
+
+    .header-inner {
+        position: relative;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        background: var(--card-bg, #101e2d);
+        border: 1px solid var(--border-color, #26394b);
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav a {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .main-nav a:hover {
+        background: rgba(0,207,255,.10);
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .header-actions .btn {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .mobile-quick-menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 10px 15px;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .mobile-quick-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hero */
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 45px;
+        padding-bottom: 40px;
+        gap: 30px;
+    }
+
+    .hero-content {
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.15;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 430px;
+        margin: auto;
+    }
+
+    /* Status */
+
+    .status-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Sections */
+
+    .section {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+    .section-heading {
+        font-size: 25px;
+    }
+
+    .section-description {
+        font-size: 14px;
+    }
+
+    /* Cards */
+
+    .games-grid,
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .game-card,
+    .learning-card {
+        padding: 16px;
+    }
+
+    .game-card h3,
+    .learning-card h3 {
+        font-size: 16px;
+    }
+
+    .game-card p,
+    .learning-card p {
+        font-size: 13px;
+    }
+
+    /* Promo sections */
+
+    .typing-promo,
+    .progress-promo {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 22px;
+        padding: 25px 18px;
+    }
+
+    .typing-promo-content,
+    .progress-promo-content {
+        align-items: center;
+    }
+
+    .keyboard-preview {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    /* External games */
+
+    .external-games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* About */
+
+    .about-preview {
+        text-align: center;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .header-actions .btn {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 35px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        flex: 1;
+        min-width: 125px;
+    }
+
+    .games-grid,
+    .learning-grid,
+    .external-games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card,
+    .learning-card {
+        padding: 18px;
+    }
+
+    .section-heading {
+        font-size: 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        text-align: center;
+    }
+
+    button,
+    .btn {
+        min-height: 42px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+
+    .container {
+        width: calc(100% - 20px);
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .hero-title {
+        font-size: 29px;
+    }
+
+    .header-actions .btn {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .section-heading {
+        font-size: 21px;
+    }
+}
+
+/* Landscape mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+
+    .hero {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
