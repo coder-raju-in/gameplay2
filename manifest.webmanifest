@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Gameplay2 \u2014 Play. Practice. Level Up.",
+  "short_name": "Gameplay2",
+  "description": "Play computer practice games and learn Python through hands-on challenges.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111d",
+  "theme_color": "#07111d",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
