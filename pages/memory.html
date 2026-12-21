@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+    <title>Memory Match | GAMEPLAY2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .memory-page {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 15px 65px;
+        }
+
+        .memory-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .memory-heading h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            margin: 12px 0;
+        }
+
+        .memory-heading p {
+            color: var(--muted-text, #a9b8c8);
+        }
+
+        .memory-panel {
+            padding: 20px;
+            background: var(--card-bg, #101e2d);
+            border: 1px solid var(--border-color, #26394b);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .memory-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .memory-controls select {
+            flex: 1;
+            min-width: 130px;
+            padding: 12px;
+            border-radius: 9px;
+            background: var(--bg-color, #07111d);
+            color: var(--text-color, white);
+            border: 1px solid var(--border-color, #26394b);
+        }
+
+        .memory-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .memory-stat {
+            text-align: center;
+            padding: 14px 5px;
+            background: rgba(0,207,255,.07);
+            border: 1px solid var(--border-color, #26394b);
+            border-radius: 10px;
+        }
+
+        .memory-stat strong {
+            display: block;
+            font-size: 23px;
+            color: #00cfff;
+        }
+
+        .memory-stat span {
+            display: block;
+            font-size: 12px;
+            margin-top: 5px;
+            color: var(--muted-text, #a9b8c8);
+        }
+
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            min-width: 0;
+            border: 1px solid rgba(0,207,255,.3);
+            border-radius: 12px;
+            background: #102a40;
+            color: white;
+            font-size: clamp(22px, 5vw, 38px);
+            cursor: pointer;
+            transition: transform .2s, background .2s;
+        }
+
+        .memory-card:hover:not(:disabled) {
+            transform: translateY(-3px);
+        }
+
+        .memory-card.flipped {
+            background: #00cfff;
+            color: #04121c;
+        }
+
+        .memory-card.matched {
+            background: #14532d;
+            border-color: #22c55e;
+            color: white;
+            cursor: default;
+        }
+
+        .memory-card:disabled {
+            opacity: 1;
+        }
+
+        .memory-message {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(0,207,255,.08);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .memory-message.success {
+            color: #22c55e;
+        }
+
+        @media(max-width: 550px) {
+            .memory-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .memory-board {
+                gap: 8px;
+            }
+
+            .memory-card {
+                border-radius: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">&lt;/&gt;</span>
+            <span>GAMEPLAY<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./typing.html">Typing</a>
+            <a href="./quiz.html">Quiz</a>
+            <a href="./progress.html">My Progress</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-outline" id="themeToggle" type="button">🌙 Dark</button>
+            <button class="btn btn-outline" id="soundToggle" type="button">🔊 Sound On</button>
+        </div>
+
+    </div>
+</header>
+
+<main class="memory-page">
+
+    <div class="memory-heading">
+        <span class="game-tag">BRAIN TRAINING GAME</span>
+        <h1>Memory <span class="green">Match</span></h1>
+        <p>Find matching pairs and train your memory.</p>
+    </div>
+
+    <section class="memory-panel">
+
+        <div class="memory-controls">
+
+            <select id="memoryDifficulty" aria-label="Difficulty">
+                <option value="easy">Easy - 8 Cards</option>
+                <option value="medium" selected>Medium - 12 Cards</option>
+                <option value="hard">Hard - 16 Cards</option>
+            </select>
+
+            <button class="btn btn-primary" id="memoryStart" type="button">
+                Start Game
+            </button>
+
+            <button class="btn btn-outline" id="memoryRestart" type="button">
+                Restart
+            </button>
+
+        </div>
+
+        <div class="memory-stats">
+
+            <div class="memory-stat">
+                <strong id="memoryMoves">0</strong>
+                <span>Moves</span>
+            </div>
+
+            <div class="memory-stat">
+                <strong id="memoryMatches">0</strong>
+                <span>Matched Pairs</span>
+            </div>
+
+            <div class="memory-stat">
+                <strong id="memoryTime">00:00</strong>
+                <span>Time</span>
+            </div>
+
+            <div class="memory-stat">
+                <strong id="memoryScore">0</strong>
+                <span>Score</span>
+            </div>
+
+        </div>
+
+        <div class="memory-board" id="memoryBoard">
+            <p>Select a difficulty and press Start Game.</p>
+        </div>
+
+        <div class="memory-message" id="memoryMessage" aria-live="polite">
+            Ready to play!
+        </div>
+
+    </section>
+
+    <section class="memory-panel">
+        <h2>How to Play</h2>
+        <p style="line-height:1.8;color:var(--muted-text,#a9b8c8);margin-top:10px;">
+            1. Start the game.<br>
+            2. Tap any two cards to reveal them.<br>
+            3. If the symbols match, the pair stays open.<br>
+            4. If they do not match, both cards turn back over.<br>
+            5. Match every pair to complete the game.
+        </p>
+    </section>
+
+    <div style="text-align:center;">
+        <a href="./all-games.html" class="btn btn-outline">← All Games</a>
+        <a href="../index.html" class="btn btn-outline">Home</a>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© <span id="currentYear"></span> GAMEPLAY2. Learn, Play and Improve.</p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/memory.js"></script>
+
+</body>
+</html>
