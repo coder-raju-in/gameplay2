@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Practice Binary, Decimal, Octal and Hexadecimal number systems with interactive challenges.">
+
+  <title>Binary & Number System | Gameplay2</title>
+
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .binary-page {
+      width: min(100% - 28px, 900px);
+      margin: 35px auto 60px;
+    }
+
+    .binary-hero {
+      text-align: center;
+      padding: 35px 18px;
+      border: 1px solid rgba(0,207,255,.25);
+      border-radius: 18px;
+      background: linear-gradient(135deg,#102a42,#07111d);
+    }
+
+    .binary-hero h1 {
+      color: #00cfff;
+      margin-bottom: 12px;
+    }
+
+    .binary-hero p {
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .binary-panel {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid rgba(0,207,255,.2);
+      border-radius: 16px;
+      background: var(--card-bg, #101e2d);
+    }
+
+    .binary-panel h2 {
+      margin-bottom: 14px;
+    }
+
+    .binary-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .binary-card {
+      display: block;
+      padding: 17px;
+      border: 1px solid rgba(0,207,255,.25);
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+      background: rgba(0,207,255,.05);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .binary-card strong {
+      display: block;
+      color: #00cfff;
+      margin-bottom: 7px;
+      font-size: 17px;
+    }
+
+    .binary-card span {
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .binary-card.selected {
+      border: 2px solid #00cfff;
+      background: rgba(0,207,255,.13);
+    }
+
+    .binary-example {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(0,207,255,.08);
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    .binary-example code {
+      color: #00cfff;
+      font-weight: bold;
+    }
+
+    .binary-settings {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .binary-settings label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .binary-settings select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px;
+      border: 1px solid rgba(0,207,255,.3);
+      border-radius: 9px;
+      background: #07111d;
+      color: #fff;
+    }
+
+    .binary-stats {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .binary-stat {
+      padding: 13px 8px;
+      border-radius: 10px;
+      text-align: center;
+      background: rgba(0,207,255,.08);
+    }
+
+    .binary-stat span {
+      display: block;
+      font-size: 12px;
+      opacity: .8;
+    }
+
+    .binary-stat strong {
+      display: block;
+      margin-top: 5px;
+      color: #00cfff;
+      font-size: 20px;
+    }
+
+    .binary-question {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.6;
+      margin: 18px 0;
+    }
+
+    .binary-options {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 11px;
+    }
+
+    .binary-option {
+      padding: 14px;
+      border: 1px solid rgba(0,207,255,.3);
+      border-radius: 10px;
+      background: rgba(0,207,255,.05);
+      color: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .binary-option.selected {
+      border: 2px solid #00cfff;
+      background: rgba(0,207,255,.15);
+    }
+
+    .binary-option.correct {
+      border: 2px solid #16c784;
+      background: rgba(22,199,132,.12);
+      color: #16c784;
+    }
+
+    .binary-option.wrong {
+      border: 2px solid #ff5c68;
+      background: rgba(255,92,104,.12);
+      color: #ff7b85;
+    }
+
+    .binary-option:disabled {
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    .binary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .binary-actions button,
+    .binary-actions a {
+      text-decoration: none;
+    }
+
+    .binary-message {
+      min-height: 24px;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    .binary-message.success {
+      color: #16c784;
+    }
+
+    .binary-message.error {
+      color: #ff7b85;
+    }
+
+    .binary-message.warning {
+      color: #fbbf24;
+    }
+
+    .binary-message.info {
+      color: #00cfff;
+    }
+
+    .binary-hint {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 9px;
+      background: rgba(0,207,255,.08);
+      color: #00cfff;
+    }
+
+    .binary-result {
+      text-align: center;
+    }
+
+    .binary-result h2 {
+      color: #00cfff;
+    }
+
+    .binary-result-score {
+      font-size: 42px;
+      color: #00cfff;
+      font-weight: 800;
+      margin: 15px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media(max-width:520px) {
+      .binary-grid,
+      .binary-settings,
+      .binary-options {
+        grid-template-columns: 1fr;
+      }
+
+      .binary-panel {
+        padding: 16px;
+      }
+
+      .binary-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a href="../index.html" class="brand">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <span>GAMEPLAY<span class="green">2</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      ☰
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="./all-games.html">All Games</a>
+      <a href="./computer.html">Computer</a>
+      <a href="./binary.html" class="active">Binary</a>
+      <a href="./progress.html">Progress</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-small" id="themeToggle" type="button">Theme</button>
+      <button class="btn btn-small" id="soundToggle" type="button">Sound</button>
+    </div>
+
+  </div>
+</header>
+
+<main class="binary-page">
+
+  <section class="binary-hero">
+    <h1>Binary & Number System</h1>
+    <p>
+      Learn how computers understand numbers.
+      Practice Binary, Decimal, Octal and Hexadecimal
+      with interactive challenges.
+    </p>
+  </section>
+
+  <section class="binary-panel">
+    <h2>Choose Your Practice</h2>
+
+    <div class="binary-grid">
+
+      <button type="button" class="binary-card" data-category="binary">
+        <strong>Binary System</strong>
+        <span>Learn 0 and 1 number system.</span>
+      </button>
+
+      <button type="button" class="binary-card" data-category="decimal">
+        <strong>Decimal System</strong>
+        <span>Practice numbers from 0 to 9.</span>
+      </button>
+
+      <button type="button" class="binary-card" data-category="octal">
+        <strong>Octal System</strong>
+        <span>Understand base 8 numbers.</span>
+      </button>
+
+      <button type="button" class="binary-card" data-category="hexadecimal">
+        <strong>Hexadecimal System</strong>
+        <span>Practice base 16 numbers.</span>
+      </button>
+
+      <button type="button" class="binary-card" data-category="conversion">
+        <strong>Number Conversion</strong>
+        <span>Convert between different number systems.</span>
+      </button>
+
+      <button type="button" class="binary-card" data-category="mixed">
+        <strong>Mixed Challenge</strong>
+        <span>Test your overall knowledge.</span>
+      </button>
+
+    </div>
+  </section>
+
+  <section class="binary-panel">
+
+    <h2>Practice Settings</h2>
+
+    <p id="binarySelectionMessage">
+      Select a category above to start your practice.
+    </p>
+
+    <div class="binary-settings">
+
+      <div>
+        <label for="binaryCategory">Category</label>
+        <select id="binaryCategory">
+          <option value="all">All Number Systems</option>
+          <option value="binary">Binary</option>
+          <option value="decimal">Decimal</option>
+          <option value="octal">Octal</option>
+          <option value="hexadecimal">Hexadecimal</option>
+          <option value="conversion">Number Conversion</option>
+          <option value="mixed">Mixed Challenge</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="binaryDifficulty">Difficulty</label>
+        <select id="binaryDifficulty">
+          <option value="all">All Levels</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="binaryDuration">Time Limit</label>
+        <select id="binaryDuration">
+          <option value="30">30 Seconds</option>
+          <option value="60" selected>60 Seconds</option>
+          <option value="120">120 Seconds</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="binaryLimit">Question Limit</label>
+        <select id="binaryLimit">
+          <option value="10" selected>10 Questions</option>
+          <option value="20">20 Questions</option>
+          <option value="30">30 Questions</option>
+          <option value="0">All Available Questions</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="binary-actions">
+      <button class="btn btn-primary" id="binaryStart" type="button">
+        Start Practice
+      </button>
+
+      <a class="btn" href="./all-games.html">All Games</a>
+    </div>
+
+  </section>
+
+  <section class="binary-panel" id="binaryGame" hidden>
+
+    <h2>Practice Challenge</h2>
+
+    <div class="binary-stats">
+
+      <div class="binary-stat">
+        <span>Score</span>
+        <strong id="binaryScore">0</strong>
+      </div>
+
+      <div class="binary-stat">
+        <span>Correct</span>
+        <strong id="binaryCorrect">0</strong>
+      </div>
+
+      <div class="binary-stat">
+        <span>Wrong / Skipped</span>
+        <strong id="binaryWrong">0</strong>
+      </div>
+
+      <div class="binary-stat">
+        <span>Time Left</span>
+        <strong id="binaryTime">01:00</strong>
+      </div>
+
+      <div class="binary-stat">
+        <span>Best Score</span>
+        <strong id="binaryBest">0</strong>
+      </div>
+
+      <div class="binary-stat">
+        <span>Question</span>
+        <strong id="binaryQuestionNumber">0 / 0</strong>
+      </div>
+
+    </div>
+
+    <div class="binary-question" id="binaryQuestion">
+      Your question will appear here.
+    </div>
+
+    <div class="binary-options" id="binaryOptions"></div>
+
+    <div class="binary-actions">
+
+      <button class="btn btn-primary" id="binarySubmit" type="button">
+        Submit Answer
+      </button>
+
+      <button class="btn" id="binaryHintButton" type="button">
+        Show Hint
+      </button>
+
+      <button class="btn" id="binarySkip" type="button">
+        Skip
+      </button>
+
+      <button class="btn" id="binaryPause" type="button">
+        Pause
+      </button>
+
+      <button class="btn" id="binaryReset" type="button">
+        Reset
+      </button>
+
+    </div>
+
+    <div class="binary-hint" id="binaryHint" hidden></div>
+
+    <p class="binary-message" id="binaryMessage" aria-live="polite"></p>
+
+  </section>
+
+  <section class="binary-panel binary-result" id="binaryResult" hidden>
+
+    <h2>Practice Completed!</h2>
+
+    <p>Your Final Score</p>
+
+    <div class="binary-result-score" id="binaryFinalScore">0</div>
+
+    <p id="binaryResultMessage"></p>
+
+    <div class="binary-actions" style="justify-content:center;">
+      <button class="btn btn-primary" id="binaryAgain" type="button">
+        Play Again
+      </button>
+
+      <a class="btn" href="./all-games.html">All Games</a>
+    </div>
+
+  </section>
+
+  <section class="binary-panel">
+    <h2>Quick Learning</h2>
+
+    <div class="binary-example">
+      <strong>Binary:</strong> <code>1010</code><br>
+      <strong>Decimal:</strong> <code>10</code><br>
+      <strong>Octal:</strong> <code>12</code><br>
+      <strong>Hexadecimal:</strong> <code>A</code>
+    </div>
+
+    <p style="margin-top:14px;line-height:1.7;">
+      These are four different representations of the same
+      numerical value: ten.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="currentYear"></span> Gameplay2. Learn and play.</p>
+    <p>
+      <a href="../index.html">Home</a> |
+      <a href="./about.html">About</a> |
+      <a href="./contact.html">Contact</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/binary-data.js"></script>
+<script src="../js/binary.js"></script>
+
+</body>
+</html>
