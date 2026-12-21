@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+
+    <meta name="description" content="Learn computer keyboard shortcuts with Shortcut Master on Gameplay2.">
+
+    <title>Shortcut Master | Gameplay2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .shortcut-section {
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        .shortcut-panel {
+            background: var(--card-bg, #101f30);
+            border: 1px solid rgba(0, 207, 255, .18);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .shortcut-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .shortcut-settings select,
+        .shortcut-answer select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid rgba(0, 207, 255, .3);
+            background: #07111d;
+            color: #fff;
+            margin-top: 8px;
+        }
+
+        .shortcut-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .shortcut-stat {
+            text-align: center;
+            padding: 16px 8px;
+            background: rgba(0, 207, 255, .07);
+            border: 1px solid rgba(0, 207, 255, .15);
+            border-radius: 12px;
+        }
+
+        .shortcut-stat span {
+            display: block;
+            font-size: 13px;
+            opacity: .8;
+        }
+
+        .shortcut-stat strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 7px;
+            color: #00cfff;
+        }
+
+        .shortcut-question {
+            text-align: center;
+            padding: 35px 15px;
+            margin: 20px 0;
+            border-radius: 14px;
+            background: rgba(0, 207, 255, .07);
+        }
+
+        .shortcut-question h2 {
+            font-size: clamp(21px, 4vw, 32px);
+            margin: 15px 0;
+        }
+
+        .shortcut-answer {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .shortcut-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .shortcut-message {
+            text-align: center;
+            min-height: 28px;
+            margin-top: 18px;
+            font-weight: 600;
+        }
+
+        .shortcut-result {
+            text-align: center;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 207, 255, .3);
+            border-radius: 14px;
+        }
+
+        .shortcut-result strong {
+            display: block;
+            font-size: 38px;
+            color: #00cfff;
+            margin: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .shortcut-panel {
+                padding: 17px;
+            }
+
+            .shortcut-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">G</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./progress.html">My Progress</a>
+            <a href="./about.html">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-small" id="themeToggle" type="button">
+                Theme
+            </button>
+
+            <button class="btn btn-small" id="soundToggle" type="button">
+                Sound
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-hero">
+        <div class="hero-content">
+
+            <span class="section-tag">COMPUTER SKILLS GAME</span>
+
+            <h1>Shortcut <span class="green">Master</span></h1>
+
+            <p>
+                Learn useful keyboard shortcuts.
+                Test your computer knowledge and improve your skills.
+            </p>
+
+            <a href="./all-games.html" class="btn btn-secondary">
+                ← Back to All Games
+            </a>
+
+        </div>
+    </section>
+
+    <section class="shortcut-section">
+
+        <div class="shortcut-panel">
+
+            <h2>Game Settings</h2>
+
+            <div class="shortcut-settings">
+
+                <div>
+                    <label for="shortcutCategory">Category</label>
+
+                    <select id="shortcutCategory">
+                        <option value="all">All Categories</option>
+                        <option value="windows">Windows Shortcuts</option>
+                        <option value="browser">Browser Shortcuts</option>
+                        <option value="editing">Text Editing</option>
+                        <option value="general">General Shortcuts</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="shortcutDifficulty">Difficulty</label>
+
+                    <select id="shortcutDifficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="shortcutDuration">Duration</label>
+
+                    <select id="shortcutDuration">
+                        <option value="30">30 Seconds</option>
+                        <option value="60" selected>60 Seconds</option>
+                        <option value="120">120 Seconds</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="shortcut-actions">
+
+                <button class="btn btn-primary" id="startShortcut" type="button">
+                    Start Game
+                </button>
+
+                <button class="btn btn-secondary" id="resetShortcut" type="button">
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="shortcut-panel">
+
+            <h2>Your Performance</h2>
+
+            <div class="shortcut-stats">
+
+                <div class="shortcut-stat">
+                    <span>Score</span>
+                    <strong id="shortcutScore">0</strong>
+                </div>
+
+                <div class="shortcut-stat">
+                    <span>Correct</span>
+                    <strong id="shortcutCorrect">0</strong>
+                </div>
+
+                <div class="shortcut-stat">
+                    <span>Wrong</span>
+                    <strong id="shortcutWrong">0</strong>
+                </div>
+
+                <div class="shortcut-stat">
+                    <span>Time Left</span>
+                    <strong id="shortcutTime">60</strong>
+                </div>
+
+                <div class="shortcut-stat">
+                    <span>Best Score</span>
+                    <strong id="shortcutBest">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="shortcut-panel">
+
+            <div class="shortcut-stats">
+                <div class="shortcut-stat">
+                    <span>Question</span>
+                    <strong id="shortcutQuestionNumber">0</strong>
+                </div>
+
+                <div class="shortcut-stat">
+                    <span>Status</span>
+                    <strong id="shortcutStatus">Ready</strong>
+                </div>
+            </div>
+
+            <div class="shortcut-question">
+
+                <span class="section-tag">WHAT IS THE SHORTCUT?</span>
+
+                <h2 id="shortcutQuestion">
+                    Press Start Game
+                </h2>
+
+                <p id="shortcutHint">
+                    Choose your settings to begin.
+                </p>
+
+            </div>
+
+            <div class="shortcut-answer">
+
+                <label for="shortcutOptions">
+                    Select the correct answer
+                </label>
+
+                <select id="shortcutOptions" disabled>
+                    <option value="">Select an answer</option>
+                </select>
+
+            </div>
+
+            <div class="shortcut-actions">
+
+                <button class="btn btn-primary" id="submitShortcut" type="button" disabled>
+                    Submit Answer
+                </button>
+
+                <button class="btn btn-secondary" id="pauseShortcut" type="button" disabled>
+                    Pause
+                </button>
+
+                <button class="btn btn-secondary" id="skipShortcut" type="button" disabled>
+                    Skip
+                </button>
+
+            </div>
+
+            <p id="shortcutMessage" class="shortcut-message" aria-live="polite">
+                Good luck!
+            </p>
+
+            <div id="shortcutResult" class="shortcut-result" hidden>
+
+                <h2>Game Completed!</h2>
+
+                <p>Final Score</p>
+
+                <strong id="shortcutFinalScore">0</strong>
+
+                <p id="shortcutResultMessage"></p>
+
+                <button class="btn btn-primary" id="playAgainShortcut" type="button">
+                    Play Again
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="shortcut-panel">
+
+            <h2>How to Play</h2>
+
+            <ul>
+                <li>Select a shortcut category.</li>
+                <li>Choose your difficulty and game duration.</li>
+                <li>Press Start Game.</li>
+                <li>Read the question carefully.</li>
+                <li>Select the correct shortcut from the options.</li>
+                <li>Earn points for correct answers.</li>
+                <li>Use Pause or Skip whenever needed.</li>
+                <li>Try to beat your Best Score.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+
+        <p>
+            © <span id="currentYear"></span>
+            Gameplay2. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="./all-games.html">All Games</a> |
+            <a href="./about.html">About</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/shortcuts-data.js"></script>
+<script src="../js/shortcuts.js"></script>
+
+</body>
+</html>
