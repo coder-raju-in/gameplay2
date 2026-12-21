@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+    <meta name="description" content="Explore online coding games, programming challenges, typing games and educational games on Gameplay2.">
+
+    <title>Explore More Games | Gameplay2</title>
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../assets/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        body {
+            background: #07111d;
+            color: #eaf4ff;
+        }
+
+        .explore-page {
+            width: min(100% - 28px, 1100px);
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .explore-hero {
+            margin: 30px 0;
+            padding: 42px 24px;
+            text-align: center;
+            border: 1px solid #16415a;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #102d45, #07111d);
+        }
+
+        .explore-hero h1 {
+            font-size: clamp(32px, 6vw, 46px);
+            margin: 15px 0;
+        }
+
+        .explore-hero p {
+            color: #b5c8d9;
+            line-height: 1.7;
+        }
+
+        .explore-tag {
+            color: #00cfff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .explore-section {
+            margin-bottom: 28px;
+        }
+
+        .explore-section h2 {
+            margin-bottom: 8px;
+        }
+
+        .explore-description {
+            color: #aebfd0;
+            line-height: 1.7;
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .explore-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 205px;
+            padding: 20px;
+            background: #101f30;
+            border: 1px solid #203b52;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #eaf4ff;
+            transition: 0.2s;
+        }
+
+        .explore-card:hover {
+            border-color: #00cfff;
+            transform: translateY(-3px);
+        }
+
+        .explore-icon {
+            font-size: 30px;
+        }
+
+        .explore-card h3 {
+            color: #00cfff;
+            margin: 12px 0 8px;
+            font-size: 18px;
+        }
+
+        .explore-card p {
+            color: #afc1d2;
+            font-size: 14px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .explore-link {
+            color: #00cfff;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .explore-note {
+            padding: 17px;
+            background: #102a3d;
+            border-left: 4px solid #00cfff;
+            border-radius: 8px;
+            color: #cce7f5;
+            line-height: 1.7;
+        }
+
+        .explore-footer {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .explore-footer p {
+            color: #b5c8d9;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 750px) {
+            .explore-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .explore-hero {
+                padding: 30px 16px;
+            }
+
+            .explore-card {
+                min-height: 175px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">G</span>
+            <span>Gameplay<span class="green">2</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a>
+            <a href="./all-games.html">All Games</a>
+            <a href="./progress.html">My Progress</a>
+            <a href="./about.html">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-small" id="themeToggle" type="button">Theme</button>
+            <button class="btn btn-small" id="soundToggle" type="button">Sound</button>
+        </div>
+
+    </div>
+</header>
+
+<main class="explore-page">
+
+    <section class="explore-hero">
+        <span class="explore-tag">DISCOVER • PLAY • LEARN</span>
+
+        <h1>🎮 Explore More <span class="green">Games</span></h1>
+
+        <p>
+            Discover more educational games, coding challenges,
+            programming platforms and typing practice websites.
+        </p>
+
+        <a href="./all-games.html" class="btn btn-secondary">
+            ← Back to All Games
+        </a>
+    </section>
+
+    <section class="explore-section">
+        <h2>🧩 Coding & Logic Games</h2>
+        <p class="explore-description">
+            Learn programming concepts through interactive puzzles and challenges.
+        </p>
+
+        <div class="explore-grid">
+
+            <a class="explore-card" href="https://code.org/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">💻</span>
+                <h3>Code.org</h3>
+                <p>Explore beginner-friendly coding lessons and interactive activities.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://blockly.games/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🧱</span>
+                <h3>Blockly Games</h3>
+                <p>Practice programming logic using visual blocks and puzzles.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://flexboxfroggy.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🐸</span>
+                <h3>Flexbox Froggy</h3>
+                <p>Learn CSS Flexbox by completing fun visual challenges.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://cssgridgarden.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🌱</span>
+                <h3>Grid Garden</h3>
+                <p>Practice CSS Grid through interactive garden puzzles.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://flukeout.github.io/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🍽️</span>
+                <h3>CSS Diner</h3>
+                <p>Learn CSS selectors by solving table and food selection puzzles.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://learngitbranching.js.org/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🌳</span>
+                <h3>Learn Git Branching</h3>
+                <p>Understand Git commands with interactive visual exercises.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="explore-section">
+        <h2>🐍 Python & Programming Practice</h2>
+        <p class="explore-description">
+            Explore programming challenges and improve your coding skills.
+        </p>
+
+        <div class="explore-grid">
+
+            <a class="explore-card" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🐍</span>
+                <h3>Programiz Python</h3>
+                <p>Write and run Python code in an online compiler.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://checkio.org/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🧠</span>
+                <h3>CheckiO</h3>
+                <p>Practice programming through coding missions and challenges.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://exercism.org/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🎯</span>
+                <h3>Exercism</h3>
+                <p>Improve coding skills with structured programming exercises.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.codewars.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">⚔️</span>
+                <h3>Codewars</h3>
+                <p>Solve programming challenges and practice problem solving.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.codinGame.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🎮</span>
+                <h3>CodinGame</h3>
+                <p>Practice coding through game-like programming challenges.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">👨‍💻</span>
+                <h3>CodeChef</h3>
+                <p>Explore competitive programming and algorithm problems.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="explore-section">
+        <h2>⌨️ Typing Practice Games</h2>
+        <p class="explore-description">
+            Improve typing accuracy, speed and keyboard familiarity.
+        </p>
+
+        <div class="explore-grid">
+
+            <a class="explore-card" href="https://www.typing.com/student/games" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">⌨️</span>
+                <h3>Typing.com Games</h3>
+                <p>Practice typing through educational keyboard games.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.ratatype.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">⚡</span>
+                <h3>Ratatype</h3>
+                <p>Practice typing and check your typing speed.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://thetypingcat.com/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🐱</span>
+                <h3>The Typing Cat</h3>
+                <p>Improve typing skills with lessons and typing games.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.typinggames.zone/" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🚀</span>
+                <h3>Typing Games Zone</h3>
+                <p>Explore typing games and keyboard practice activities.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="explore-section">
+        <h2>🔢 Binary & Computer Games</h2>
+        <p class="explore-description">
+            Explore number systems and computer-related learning activities.
+        </p>
+
+        <div class="explore-grid">
+
+            <a class="explore-card" href="https://learningcontent.cisco.com/games/binary/index.html" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🔢</span>
+                <h3>Cisco Binary Game</h3>
+                <p>Practice binary number conversion through an interactive game.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+            <a class="explore-card" href="https://www.helpfulgames.com/subjects/math/binary-numbers.html" target="_blank" rel="noopener noreferrer">
+                <span class="explore-icon">🧮</span>
+                <h3>Binary Numbers</h3>
+                <p>Explore binary number learning and practice activities.</p>
+                <span class="explore-link">Visit Website ↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="explore-panel">
+        <div class="explore-note">
+            <strong>Important:</strong>
+            These are external websites, not games hosted by Gameplay2.
+            Their availability, features and terms are controlled by their
+            respective providers. Some websites may require an account.
+        </div>
+    </section>
+
+    <section class="explore-footer">
+        <h2>Ready for More Challenges?</h2>
+        <p>
+            You can also play the games available directly on Gameplay2.
+        </p>
+        <a href="./all-games.html" class="btn btn-primary">
+            Play Gameplay2 Games
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span>
+            Gameplay2. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="./all-games.html">All Games</a> |
+            <a href="./about.html">About</a> |
+            <a href="./contact.html">Contact</a>
+        </p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>
