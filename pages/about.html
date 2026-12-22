@@ -27,165 +27,260 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
-
+    
     <style>
-        body {
-            background: #07111d;
-            color: #eaf4ff;
-        }
+/* =========================================
+   GAMEPLAY2 - ABOUT PAGE
+   Dark + Light Theme
+========================================= */
 
-        .about-page {
-            width: min(100% - 28px, 1050px);
-            margin: auto;
-            padding-bottom: 45px;
-        }
+.about-page {
+    --a-bg: #071522;
+    --a-panel: #101f30;
+    --a-card: #0b1929;
+    --a-hover: #102a3d;
+    --a-text: #eaf4ff;
+    --a-muted: #b5c8d9;
+    --a-border: #29465e;
+    --a-accent: #00cfff;
+    --a-note: #102a3d;
 
-        .about-hero {
-            margin: 30px 0;
-            padding: 48px 25px;
-            text-align: center;
-            border: 1px solid #16415a;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #102d45, #07111d);
-        }
+    width: min(100% - 28px, 1050px);
+    margin: auto;
+    padding-bottom: 45px;
+    color: var(--a-text);
+}
 
-        .about-hero h1 {
-            font-size: clamp(34px, 6vw, 48px);
-            margin: 15px 0;
-        }
+/* LIGHT THEME */
+body.light-theme .about-page {
+    --a-bg: #edf5fb;
+    --a-panel: #ffffff;
+    --a-card: #f1f6fb;
+    --a-hover: #e1f3fa;
+    --a-text: #15283a;
+    --a-muted: #52677a;
+    --a-border: #c6d7e5;
+    --a-accent: #007fa8;
+    --a-note: #eaf5fa;
+}
 
-        .about-hero p {
-            color: #b5c8d9;
-            line-height: 1.8;
-            max-width: 700px;
-            margin: 0 auto 20px;
-        }
+/* HERO */
+.about-hero {
+    margin: 30px 0;
+    padding: 48px 25px;
+    text-align: center;
+    border: 1px solid var(--a-border);
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--a-hover), var(--a-bg));
+}
 
-        .about-tag {
-            color: #00cfff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.about-hero h1 {
+    font-size: clamp(34px, 6vw, 48px);
+    margin: 15px 0;
+    color: var(--a-text);
+}
 
-        .about-panel {
-            padding: 25px;
-            margin-bottom: 22px;
-            background: #101f30;
-            border: 1px solid #203b52;
-            border-radius: 16px;
-        }
+.about-hero p {
+    color: var(--a-muted);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
 
-        .about-panel h2 {
-            margin-top: 0;
-            margin-bottom: 15px;
-        }
+.about-tag {
+    color: var(--a-accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .about-panel p {
-            color: #b5c8d9;
-            line-height: 1.8;
-        }
+/* PANELS */
+.about-panel {
+    padding: 25px;
+    margin-bottom: 22px;
+    background: var(--a-panel);
+    border: 1px solid var(--a-border);
+    border-radius: 16px;
+}
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: 20px;
-        }
+.about-panel h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--a-text);
+}
 
-        .about-card {
-            padding: 20px;
-            background: #071522;
-            border: 1px solid #24445d;
-            border-radius: 13px;
-        }
+.about-panel p {
+    color: var(--a-muted);
+    line-height: 1.8;
+}
 
-        .about-card .emoji {
-            font-size: 30px;
-        }
+/* CARD GRID */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
 
-        .about-card h3 {
-            color: #00cfff;
-            margin: 12px 0 8px;
-        }
+.about-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--a-card);
+    border: 1px solid var(--a-border);
+    border-radius: 13px;
+    transition: 0.2s;
+}
 
-        .about-card p {
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 0;
-        }
+.about-card:hover {
+    border-color: var(--a-accent);
+    background: var(--a-hover);
+    transform: translateY(-2px);
+}
 
-        .about-features {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0 0;
-        }
+.about-card .emoji {
+    font-size: 30px;
+}
 
-        .about-features li {
-            padding: 12px 10px;
-            margin-bottom: 9px;
-            background: #071522;
-            border: 1px solid #203b52;
-            border-radius: 9px;
-            color: #c9d9e8;
-        }
+.about-card h3 {
+    color: var(--a-accent);
+    margin: 12px 0 8px;
+}
 
-        .about-features li::before {
-            content: "✓";
-            color: #00cfff;
-            font-weight: bold;
-            margin-right: 10px;
-        }
+.about-card p {
+    color: var(--a-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
 
-        .about-contact {
-            text-align: center;
-            background: linear-gradient(135deg, #102a3d, #0b1a2a);
-        }
+/* FEATURES */
+.about-features {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
 
-        .about-contact p {
-            margin-bottom: 20px;
-        }
+.about-features li {
+    padding: 12px 10px;
+    margin-bottom: 9px;
+    background: var(--a-card);
+    border: 1px solid var(--a-border);
+    border-radius: 9px;
+    color: var(--a-text);
+    line-height: 1.6;
+}
 
-        .about-contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
+.about-features li::before {
+    content: "✓";
+    color: var(--a-accent);
+    font-weight: bold;
+    margin-right: 10px;
+}
 
-        .about-contact-links a {
-            text-decoration: none;
-        }
+/* CONTACT */
+.about-contact {
+    text-align: center;
+    background: linear-gradient(135deg, var(--a-hover), var(--a-panel));
+}
 
-        .about-note {
-            padding: 16px;
-            background: #102a3d;
-            border-left: 4px solid #00cfff;
-            border-radius: 8px;
-            color: #cce7f5;
-            line-height: 1.7;
-        }
+.about-contact p {
+    margin-bottom: 20px;
+}
 
-        @media (max-width: 750px) {
-            .about-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
+.about-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
 
-        @media (max-width: 480px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
+.about-contact-links a {
+    text-decoration: none;
+}
 
-            .about-panel {
-                padding: 19px;
-            }
+/* NOTE */
+.about-note {
+    padding: 16px;
+    background: var(--a-note);
+    border-left: 4px solid var(--a-accent);
+    border-radius: 8px;
+    color: var(--a-text) !important;
+    line-height: 1.7;
+}
 
-            .about-hero {
-                padding: 32px 16px;
-            }
-        }
-    </style>
+/* ACCESSIBILITY */
+.about-card:focus-within {
+    border-color: var(--a-accent);
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .about-page {
+        width: calc(100% - 20px);
+    }
+
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .about-panel {
+        padding: 16px;
+    }
+
+    .about-hero {
+        padding: 32px 16px;
+    }
+
+    .about-card {
+        padding: 12px;
+    }
+
+    .about-card .emoji {
+        font-size: 25px;
+    }
+
+    .about-card h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .about-card p {
+        font-size: 12px;
+    }
+
+    .about-features li {
+        font-size: 13px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 360px) {
+    .about-panel {
+        padding: 12px;
+    }
+
+    .about-card {
+        padding: 10px;
+    }
+
+    .about-card h3 {
+        font-size: 13px;
+    }
+
+    .about-card p {
+        font-size: 11px;
+    }
+}
+</style>
+
 </head>
 
 <body>
