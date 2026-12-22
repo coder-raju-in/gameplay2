@@ -28,162 +28,288 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
 
-    <style>
-        body {
-            background: #07111d;
-            color: #eaf4ff;
-        }
+    
+<style>
+/* =========================================
+   GAMEPLAY2 - PYTHON LAB
+   DARK + LIGHT THEME
+========================================= */
 
-        .python-page {
-            width: min(100% - 28px, 1100px);
-            margin: auto;
-            padding-bottom: 45px;
-        }
+.python-page {
+    --p-bg: #071522;
+    --p-panel: #101f30;
+    --p-card: #0b1929;
+    --p-hover: #102a3d;
+    --p-text: #eaf4ff;
+    --p-muted: #b5c8d9;
+    --p-border: #29465e;
+    --p-accent: #00cfff;
+    --p-code-bg: #050d16;
+    --p-code-text: #a9e8ff;
+    --p-note: #102a3d;
 
-        .python-hero {
-            margin: 30px 0;
-            padding: 42px 24px;
-            text-align: center;
-            border: 1px solid #16415a;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #102d45, #07111d);
-        }
+    width: min(100% - 28px, 1100px);
+    margin: auto;
+    padding-bottom: 45px;
+    color: var(--p-text);
+}
 
-        .python-hero h1 {
-            font-size: clamp(34px, 6vw, 48px);
-            margin: 15px 0;
-        }
+/* LIGHT MODE */
+body.light-theme .python-page {
+    --p-bg: #edf5fb;
+    --p-panel: #ffffff;
+    --p-card: #f1f6fb;
+    --p-hover: #e1f3fa;
+    --p-text: #15283a;
+    --p-muted: #52677a;
+    --p-border: #c6d7e5;
+    --p-accent: #007fa8;
+    --p-code-bg: #e8f0f7;
+    --p-code-text: #123c55;
+    --p-note: #eaf5fa;
+}
 
-        .python-hero p {
-            color: #b5c8d9;
-            line-height: 1.7;
-        }
+/* HERO */
+.python-hero {
+    margin: 30px 0;
+    padding: 42px 24px;
+    text-align: center;
+    border: 1px solid var(--p-border);
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--p-hover), var(--p-bg));
+}
 
-        .python-tag {
-            color: #00cfff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.python-hero h1 {
+    font-size: clamp(34px, 6vw, 48px);
+    margin: 15px 0;
+    color: var(--p-text);
+}
 
-        .python-panel {
-            background: #101f30;
-            border: 1px solid #203b52;
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 22px;
-        }
+.python-hero p {
+    color: var(--p-muted);
+    line-height: 1.7;
+}
 
-        .python-panel h2 {
-            margin-top: 0;
-        }
+.python-tag {
+    color: var(--p-accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .python-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
+/* PANELS */
+.python-panel {
+    background: var(--p-panel);
+    border: 1px solid var(--p-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
 
-        .python-card {
-            display: block;
-            padding: 20px;
-            background: #071522;
-            border: 1px solid #24445d;
-            border-radius: 13px;
-            color: #eaf4ff;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+.python-panel h2 {
+    margin-top: 0;
+    color: var(--p-text);
+}
 
-        .python-card:hover {
-            border-color: #00cfff;
-            transform: translateY(-3px);
-        }
+/* REPLACE OLD INLINE PARAGRAPH COLORS */
+.python-panel > p {
+    color: var(--p-muted) !important;
+    line-height: 1.7 !important;
+}
 
-        .python-card .emoji {
-            font-size: 30px;
-        }
+/* TOPIC GRID */
+.python-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
 
-        .python-card h3 {
-            color: #00cfff;
-            margin: 12px 0 8px;
-        }
+.python-card {
+    display: block;
+    min-width: 0;
+    padding: 20px;
+    background: var(--p-card);
+    border: 1px solid var(--p-border);
+    border-radius: 13px;
+    color: var(--p-text);
+    text-decoration: none;
+    transition: 0.2s;
+}
 
-        .python-card p {
-            color: #aebfd0;
-            font-size: 14px;
-            line-height: 1.6;
-        }
+.python-card:hover {
+    border-color: var(--p-accent);
+    background: var(--p-hover);
+    transform: translateY(-3px);
+}
 
-        .python-code {
-            background: #050d16;
-            border: 1px solid #24445d;
-            border-radius: 12px;
-            padding: 18px;
-            overflow-x: auto;
-        }
+.python-card .emoji {
+    font-size: 30px;
+}
 
-        .python-code pre {
-            color: #a9e8ff;
-            line-height: 1.8;
-            margin: 0;
-            white-space: pre-wrap;
-        }
+.python-card h3 {
+    color: var(--p-accent);
+    margin: 12px 0 8px;
+}
 
-        .python-code button {
-            margin-top: 15px;
-            padding: 9px 15px;
-            border: 1px solid #00cfff;
-            border-radius: 8px;
-            color: #00cfff;
-            background: #102a3d;
-            cursor: pointer;
-        }
+.python-card p {
+    color: var(--p-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
 
-        .python-list {
-            color: #c1d0df;
-            line-height: 2;
-            padding-left: 22px;
-        }
+/* CODE BLOCK */
+.python-code {
+    background: var(--p-code-bg);
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    padding: 18px;
+    overflow-x: auto;
+}
 
-        .python-note {
-            padding: 16px;
-            background: #102a3d;
-            border-left: 4px solid #00cfff;
-            border-radius: 8px;
-            color: #cce7f5;
-            line-height: 1.7;
-        }
+.python-code pre {
+    color: var(--p-code-text);
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
 
-        .python-cta {
-            text-align: center;
-        }
+/* COPY BUTTON */
+.python-code button {
+    margin-top: 15px;
+    padding: 9px 15px;
+    border: 1px solid var(--p-accent);
+    border-radius: 8px;
+    color: var(--p-accent);
+    background: var(--p-hover);
+    cursor: pointer;
+    transition: 0.2s;
+}
 
-        .python-cta p {
-            color: #b5c8d9;
-            line-height: 1.7;
-        }
+.python-code button:hover {
+    background: var(--p-accent);
+    color: #ffffff;
+}
 
-        @media (max-width: 750px) {
-            .python-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
+/* LIST */
+.python-list {
+    color: var(--p-muted);
+    line-height: 2;
+    padding-left: 22px;
+}
 
-        @media (max-width: 480px) {
-            .python-grid {
-                grid-template-columns: 1fr;
-            }
+/* NOTE */
+.python-note {
+    padding: 16px;
+    background: var(--p-note);
+    border-left: 4px solid var(--p-accent);
+    border-radius: 8px;
+    color: var(--p-text);
+    line-height: 1.7;
+}
 
-            .python-panel {
-                padding: 18px;
-            }
+/* CTA */
+.python-cta {
+    text-align: center;
+}
 
-            .python-hero {
-                padding: 30px 16px;
-            }
-        }
-    </style>
+.python-cta p {
+    color: var(--p-muted);
+    line-height: 1.7;
+}
+
+/* LINKS AND FOCUS */
+.python-card:focus-visible,
+.python-code button:focus-visible {
+    outline: 3px solid var(--p-accent);
+    outline-offset: 3px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .python-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .python-page {
+        width: calc(100% - 20px);
+    }
+
+    .python-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .python-panel {
+        padding: 16px;
+    }
+
+    .python-hero {
+        padding: 30px 16px;
+    }
+
+    .python-card {
+        padding: 12px;
+    }
+
+    .python-card .emoji {
+        font-size: 25px;
+    }
+
+    .python-card h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .python-card p {
+        font-size: 12px;
+    }
+
+    .python-code {
+        padding: 12px;
+    }
+
+    .python-code pre {
+        font-size: 13px;
+    }
+
+    .python-note {
+        font-size: 13px;
+    }
+
+    .math-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 360px) {
+    .python-panel {
+        padding: 12px;
+    }
+
+    .python-card {
+        padding: 10px;
+    }
+
+    .python-card h3 {
+        font-size: 13px;
+    }
+
+    .python-card p {
+        font-size: 11px;
+    }
+}
+</style>
+
+
 </head>
 
 <body>
