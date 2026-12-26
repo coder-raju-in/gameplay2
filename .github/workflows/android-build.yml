@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
+      # 1. Checkout
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -29,66 +29,64 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # 4. Check App Icon
-      - name: Check App Icon
-        run: |
-          test -f assets/icon/icon-512.png || {
-            echo "ERROR: App icon not found!"
-            exit 1
-          }
-
-      # 5. Install Python and Pillow
+      # 4. Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      # 5. Install Pillow
       - name: Install Pillow
         run: pip install pillow
 
-      # 6. Install Node dependencies
+      # 6. Check Icon
+      - name: Check App Icon
+        run: |
+          test -f assets/icon/icon-512.png || {
+            echo "ERROR: G2 Icon not found!"
+            exit 1
+          }
+
+      # 7. Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # 7. Prepare Web App
+      # 8. Prepare Web App
       - name: Prepare web app
         run: npm run build:web
 
-      # 8. Generate Android project
+      # 9. Generate Android Project
       - name: Generate Android project
-        run: npx cap add android
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
 
-      # 9. Sync Android project
+      # 10. Sync Android
       - name: Sync Android project
         run: npx cap sync android
 
-      # 10. Generate Android App Icons
-      - name: Generate App Icons
+      # 11. Set Original G2 App Icon
+      - name: Set G2 Launcher Icon
         run: |
           python <<'PY'
           from PIL import Image
           from pathlib import Path
+          import xml.etree.ElementTree as ET
 
           source = Path("assets/icon/icon-512.png")
 
           if not source.exists():
-              raise FileNotFoundError(
-                  "assets/icon/icon-512.png not found"
-              )
+              raise FileNotFoundError("G2 icon not found!")
 
           original = Image.open(source).convert("RGBA")
-
-          if original.size != (512, 512):
-              original = original.resize(
-                  (512, 512),
-                  Image.Resampling.LANCZOS
-              )
-
-          res_dir = Path(
-              "android/app/src/main/res"
+          original = original.resize(
+              (512, 512),
+              Image.Resampling.LANCZOS
           )
 
-          # Legacy launcher icons
+          res = Path("android/app/src/main/res")
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -98,103 +96,84 @@ jobs:
           }
 
           for folder, size in sizes.items():
-              target = res_dir / folder
-              target.mkdir(parents=True, exist_ok=True)
+              directory = res / folder
+              directory.mkdir(parents=True, exist_ok=True)
 
               icon = original.resize(
                   (size, size),
                   Image.Resampling.LANCZOS
               )
 
-              icon.save(target / "ic_launcher.png")
-              icon.save(target / "ic_launcher_round.png")
+              icon.save(directory / "ic_launcher.png")
+              icon.save(directory / "ic_launcher_round.png")
 
-          # Adaptive icon foreground
-          adaptive_dir = (
-              res_dir / "drawable"
-          )
-          adaptive_dir.mkdir(
-              parents=True,
-              exist_ok=True
-          )
+          # Remove old adaptive launcher icons
+          adaptive = res / "mipmap-anydpi-v26"
 
-          canvas = Image.new(
-              "RGBA",
-              (432, 432),
-              (0, 0, 0, 0)
-          )
+          if adaptive.exists():
+              for name in [
+                  "ic_launcher.xml",
+                  "ic_launcher_round.xml"
+              ]:
+                  file = adaptive / name
+                  if file.exists():
+                      file.unlink()
 
-          foreground = original.resize(
-              (300, 300),
-              Image.Resampling.LANCZOS
-          )
+          # Remove old generated foreground icon
+          foreground = res / "drawable" / "ic_launcher_foreground.png"
 
-          canvas.alpha_composite(
-              foreground,
-              (66, 66)
+          if foreground.exists():
+              foreground.unlink()
+
+          # Update AndroidManifest.xml
+          manifest = Path(
+              "android/app/src/main/AndroidManifest.xml"
           )
 
-          canvas.save(
-              adaptive_dir / "ic_launcher_foreground.png"
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+
+          android_ns = (
+              "{http://schemas.android.com/apk/res/android}"
           )
 
-          # Adaptive icon background
-          values_dir = res_dir / "values"
-          values_dir.mkdir(
-              parents=True,
-              exist_ok=True
+          application = root.find("application")
+
+          if application is None:
+              raise RuntimeError("Application tag not found!")
+
+          application.set(
+              android_ns + "icon",
+              "@mipmap/ic_launcher"
           )
 
-          (values_dir / "ic_launcher_background.xml").write_text(
-              """<?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <color name="ic_launcher_background">#07111D</color>
-          </resources>
-          """,
-              encoding="utf-8"
+          application.set(
+              android_ns + "roundIcon",
+              "@mipmap/ic_launcher_round"
           )
 
-          # Adaptive icon XML
-          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@color/ic_launcher_background"/>
-              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
-          </adaptive-icon>
-          """
-
-          adaptive_res = (
-              res_dir / "mipmap-anydpi-v26"
-          )
-          adaptive_res.mkdir(
-              parents=True,
-              exist_ok=True
+          tree.write(
+              manifest,
+              encoding="utf-8",
+              xml_declaration=True
           )
 
-          (adaptive_res / "ic_launcher.xml").write_text(
-              adaptive_xml,
-              encoding="utf-8"
-          )
+          print("Original G2 Launcher Icon configured!")
 
-          (adaptive_res / "ic_launcher_round.xml").write_text(
-              adaptive_xml,
-              encoding="utf-8"
-          )
-
-          print("Gameplay2 App Icons generated successfully!")
           PY
 
-      # 11. Build Debug APK
+      # 12. Build APK
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug
 
-      # 12. Build Release AAB
+      # 13. Build AAB
       - name: Build AAB
         working-directory: android
         run: ./gradlew bundleRelease
 
-      # 13. Upload APK and AAB
-      - name: Upload APK and AAB
+      # 14. Upload APK and AAB
+      - name: Upload Android Builds
         uses: actions/upload-artifact@v4
         with:
           name: Gameplay2-Android-Builds
