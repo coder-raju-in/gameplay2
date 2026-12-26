@@ -1,0 +1,9 @@
+
+{
+  "appId": "in.coderraju.gameplay2",
+  "appName": "Gameplay2",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
