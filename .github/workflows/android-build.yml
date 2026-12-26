@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout
+      # 1. Checkout Repository
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -39,15 +39,17 @@ jobs:
       - name: Install Pillow
         run: pip install pillow
 
-      # 6. Check Icon
+      # 6. Check G2 Icon
       - name: Check App Icon
         run: |
-          test -f assets/icon/icon-512.png || {
+          if [ ! -f assets/icon/icon-512.png ]; then
             echo "ERROR: G2 Icon not found!"
             exit 1
-          }
+          fi
 
-      # 7. Install dependencies
+          echo "G2 Icon found successfully!"
+
+      # 7. Install Dependencies
       - name: Install dependencies
         run: npm install
 
@@ -62,30 +64,34 @@ jobs:
             npx cap add android
           fi
 
-      # 10. Sync Android
+      # 10. Sync Android Project
       - name: Sync Android project
         run: npx cap sync android
 
-      # 11. Set Original G2 App Icon
+      # 11. Set Original G2 Launcher Icon
       - name: Set G2 Launcher Icon
         run: |
           python <<'PY'
           from PIL import Image
           from pathlib import Path
-          import xml.etree.ElementTree as ET
 
           source = Path("assets/icon/icon-512.png")
 
           if not source.exists():
-              raise FileNotFoundError("G2 icon not found!")
+              raise FileNotFoundError(
+                  "G2 icon not found!"
+              )
 
           original = Image.open(source).convert("RGBA")
+
           original = original.resize(
               (512, 512),
               Image.Resampling.LANCZOS
           )
 
-          res = Path("android/app/src/main/res")
+          res = Path(
+              "android/app/src/main/res"
+          )
 
           sizes = {
               "mipmap-mdpi": 48,
@@ -96,69 +102,45 @@ jobs:
           }
 
           for folder, size in sizes.items():
+
               directory = res / folder
-              directory.mkdir(parents=True, exist_ok=True)
+
+              directory.mkdir(
+                  parents=True,
+                  exist_ok=True
+              )
 
               icon = original.resize(
                   (size, size),
                   Image.Resampling.LANCZOS
               )
 
-              icon.save(directory / "ic_launcher.png")
-              icon.save(directory / "ic_launcher_round.png")
+              icon.save(
+                  directory / "ic_launcher.png"
+              )
+
+              icon.save(
+                  directory / "ic_launcher_round.png"
+              )
 
           # Remove old adaptive launcher icons
           adaptive = res / "mipmap-anydpi-v26"
 
           if adaptive.exists():
+
               for name in [
                   "ic_launcher.xml",
                   "ic_launcher_round.xml"
               ]:
+
                   file = adaptive / name
+
                   if file.exists():
                       file.unlink()
 
-          # Remove old generated foreground icon
-          foreground = res / "drawable" / "ic_launcher_foreground.png"
-
-          if foreground.exists():
-              foreground.unlink()
-
-          # Update AndroidManifest.xml
-          manifest = Path(
-              "android/app/src/main/AndroidManifest.xml"
+          print(
+              "Original G2 Launcher Icon installed successfully!"
           )
-
-          tree = ET.parse(manifest)
-          root = tree.getroot()
-
-          android_ns = (
-              "{http://schemas.android.com/apk/res/android}"
-          )
-
-          application = root.find("application")
-
-          if application is None:
-              raise RuntimeError("Application tag not found!")
-
-          application.set(
-              android_ns + "icon",
-              "@mipmap/ic_launcher"
-          )
-
-          application.set(
-              android_ns + "roundIcon",
-              "@mipmap/ic_launcher_round"
-          )
-
-          tree.write(
-              manifest,
-              encoding="utf-8",
-              xml_declaration=True
-          )
-
-          print("Original G2 Launcher Icon configured!")
 
           PY
 
